@@ -14,15 +14,15 @@
   <a class="nav-link" href="member-home-recommend.html"><span class="symbol">⌂</span>首页</a>
   <a class="nav-link active" href="member-catalog.html"><span class="symbol">◇</span>器材预约</a>
   <a class="nav-link" href="member-rate.html"><span class="symbol">▤</span>我的预约</a>
-  <span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">⚒</span>我的报修</span>
-  <span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人中心</span></nav>
-  <div class="sidebar-note"><strong>会员原型</strong><p>导航与流程对齐现有会员前台五导航。</p></div>
+  <span class="nav-link muted-nav"><span class="symbol">⚒</span>我的报修</span>
+  <span class="nav-link muted-nav"><span class="symbol">◎</span>个人中心</span></nav>
+  <div class="sidebar-note"><strong>会员服务</strong><p>预约器材、查看预约与报修进度。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>器材预约</h1><div class="subtitle">会员前台 · 功能优化原型</div></div>
+  <div><h1>器材预约</h1><div class="subtitle">会员前台</div></div>
   <div class="topbar-right">
-    <span class="date-chip">演示会员 李乐</span>
+    <span class="date-chip">会员 李乐</span>
     <a class="icon-button bell" href="member-messages.html" aria-label="打开消息中心">✉<small class="unread-dot">2</small></a>
     <div class="actor"><span class="avatar">乐</span><div><strong>李乐</strong><small>202500788</small></div></div>
   </div>
@@ -35,14 +35,12 @@
   <span class="step"><span class="n">3</span>确认预约 / 候补</span>
 </div>
 <div id="limit" class="limit-banner" hidden>
-  <strong>预约受限（示意）</strong>
+  <strong>预约受限</strong>
   近 30 天未到场已达 3 次，暂时不能新建预约。可在「我的预约 · 取消/未到场」查看记录，或联系场馆解锁。
 </div>
 <div class="page-intro"><div><div class="eyebrow" id="eq-eye">EQUIPMENT</div><h2 id="eq-name">动感单车 C3</h2><p id="eq-desc">有氧训练 / 有氧区 C03 · 先选日期与时段，满员可加入候补。</p></div>
-<span class="intro-tag">已从器材列表进入 · 原型演示数据</span></div>
-<div class="notice">未到场累计达阈值（建议 3 次/30 天）将限制新预约若干天。方案不占位；提交时服务端再次核对空闲。
-  <button class="text-link" type="button" id="btn-limit" style="margin-left:8px">查看「已限制」示意</button>
-</div>
+<span class="intro-tag">已从器材列表进入</span></div>
+<div class="notice" id="rule-notice">近 30 天未到场累计达 3 次将限制新建预约。看到空档不代表已占位，提交预约时系统会再次核对时段是否空闲。</div>
 <div class="two-col">
   <section class="panel">
     <div class="section-row"><h3>器材资料</h3><span class="badge ok" id="eq-status">正常</span></div>
@@ -81,7 +79,7 @@
       <a class="btn outline" href="member-rate.html" id="goto-res" hidden>去我的预约 →</a>
     </div>
     <div id="wl" class="panel" style="margin-top:14px;background:#fffaf0;border-style:dashed" hidden>
-      <h3>候补确认（演示）</h3>
+      <h3>候补确认</h3>
       <dl class="small" style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-top:10px">
         <dt class="muted">器材</dt><dd id="wl-eq">动感单车 C3</dd>
         <dt class="muted">候补时段</dt><dd id="wl-slot">19:00–19:30（30 分钟）</dd>
@@ -97,7 +95,7 @@
     </div>
   </section>
 </div>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a><a href="member-catalog.html">器材列表</a><a href="member-home-recommend.html">首页</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a><a href="member-catalog.html">器材列表</a><a href="member-home-recommend.html">首页</a></div>
 </main></div>
 
 <nav class="mobile-nav" aria-label="手机主导航">
@@ -165,6 +163,7 @@ function renderSlots(){
   });
   tb.querySelectorAll("[data-pick]").forEach(function(b){
     b.addEventListener("click", function(){
+      if (limited) return;
       selectedSlot = b.getAttribute("data-pick");
       document.getElementById("sum").textContent = "已选：" + date + " " + selectedSlot + " · " + cur.name;
       document.getElementById("book").disabled = false;
@@ -174,6 +173,7 @@ function renderSlots(){
   });
   tb.querySelectorAll("[data-wl]").forEach(function(b){
     b.addEventListener("click", function(){
+      if (limited) return;
       var t = b.getAttribute("data-wl");
       document.getElementById("wl").hidden = false;
       document.getElementById("book").disabled = true;
@@ -185,20 +185,21 @@ function renderSlots(){
   document.getElementById("wl-hint").textContent = dur === "60"
     ? "60 分钟档由相邻 30 分钟合并展示；满员可候补。"
     : "候补人数：满员档当前约 2 人；加入后靠前排序视空档释放而定。";
-  showToast("已刷新 " + dur + " 分钟时段");
+  applyLimit();
 }
 document.getElementById("btn-slots").addEventListener("click", renderSlots);
 document.getElementById("dur").addEventListener("change", renderSlots);
 document.getElementById("book").addEventListener("click", function(){
-  if (!selectedSlot) return;
+  if (limited || !selectedSlot) return;
   document.getElementById("ok-flash").classList.add("show");
   document.getElementById("ok-flash").textContent = "预约成功：" + cur.name + " · " + selectedSlot + "。可在「我的预约」查看与办理。";
   document.getElementById("goto-res").hidden = false;
-  showToast("预约已确认（演示）");
+  showToast("预约已确认");
 });
 document.getElementById("btn-wl").addEventListener("click", function(){
+  if (limited) { showToast("预约受限期间不能加入候补"); return; }
   document.getElementById("wl-ok").classList.add("show");
-  showToast("已加入候补（演示）");
+  showToast("已加入候补");
 });
 document.getElementById("btn-fav").addEventListener("click", function(){
   cur.fav = !cur.fav;
@@ -206,11 +207,26 @@ document.getElementById("btn-fav").addEventListener("click", function(){
   if (cur.fav) { fav.textContent = "★ 已收藏"; fav.classList.add("fav-on"); showToast("已收藏"); }
   else { fav.textContent = "☆ 收藏器材"; fav.classList.remove("fav-on"); showToast("已取消收藏"); }
 });
-document.getElementById("btn-limit").addEventListener("click", function(){
-  var el = document.getElementById("limit");
-  el.hidden = !el.hidden;
-});
+// 预约受限状态：默认按当前会员（未受限）；受限会员进入时为 ?limit=1，预约与候补均不可用。
+var limited = new URLSearchParams(location.search).get("limit") === "1";
+function applyLimit(){
+  if (!limited) return;
+  document.getElementById("limit").hidden = false;
+  document.getElementById("rule-notice").hidden = true;
+  document.getElementById("book").disabled = true;
+  document.querySelectorAll("#slot-body button").forEach(function(b){
+    b.disabled = true;
+    b.title = "预约受限期间不能预约或加入候补";
+  });
+  var wlBtn = document.getElementById("btn-wl");
+  wlBtn.disabled = true;
+  wlBtn.title = "预约受限期间不能加入候补";
+  document.getElementById("wl").hidden = true;
+  document.getElementById("sum").textContent = "预约受限期间不能预约或加入候补";
+  document.getElementById("wl-hint").textContent = "预约受限期间，可预约时段与候补均不可用。";
+}
 renderHead();
 renderSlots();
+applyLimit();
 </script>
 </body></html>
