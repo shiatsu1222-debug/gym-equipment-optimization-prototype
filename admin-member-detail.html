@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
 <a class="nav-link active" href="admin-members.html"><span class="symbol">♙</span>会员管理</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
 <a class="nav-link" href="admin-member-feedback.html"><span class="symbol">✉</span>会员意见反馈</a>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>会员资料与业务</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>会员资料与业务</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 21:56 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -40,7 +40,7 @@
 <div class="two-col">
   <section class="panel">
     <h3>会员资料与状态</h3>
-    <form class="stack-form" onsubmit="showToast('已保存会员资料（演示）');return false">
+    <form class="stack-form" onsubmit="showToast('已保存会员资料');return false">
       <div class="field"><label for="member-name">会员姓名</label><input id="member-name" maxlength="40" value="李乐" required></div>
       <div class="field"><label for="member-phone">手机（选填）</label><input id="member-phone" type="tel" maxlength="11" value=""></div>
       <label class="check-control"><input type="checkbox" id="member-enabled" checked>允许登录前台</label>
@@ -51,7 +51,7 @@
   <section class="panel">
     <h3>重置会员密码</h3>
     <p class="small muted">用于忘记密码后的场馆协助。重置后会员的所有旧会话失效；密码不回显。</p>
-    <form class="stack-form" onsubmit="showToast('已重置密码并撤销旧会话（演示）');return false">
+    <form class="stack-form" onsubmit="showToast('已重置密码并撤销旧会话');return false">
       <div class="field"><label for="member-reset-password">新的登录密码</label><input id="member-reset-password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></div>
       <p class="form-note">8至64位，至少包含字母和数字。</p>
       <button class="btn outline" type="submit">确认重置并撤销旧会话</button>
@@ -68,7 +68,7 @@
   <a class="task-row" href="admin-issue-a2.html"><div><strong>WX18 / 跑步机 A2</strong><small>跑带异响（复发）</small></div><span class="badge warn">维修中</span></a>
   <a class="task-row" href="admin-issue-wx16.html"><div><strong>WX16 / 跑步机 A2</strong><small>跑带异响（已完成）</small></div><span class="badge ok">已完成</span></a>
 </section>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script src="assets/role.js"></script>
