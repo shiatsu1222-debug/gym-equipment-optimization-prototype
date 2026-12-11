@@ -18,27 +18,33 @@
     <a class="intro-tag" href="plan.html" style="text-decoration:none">📄 查看完整《功能优化方案》</a>
   </div>
   <div class="notice green">说明：界面为优化方案交互原型，数据均为「原型演示数据」。会员预约顺序与现系统一致：<b>器材列表 → 器材详情选日期/时段 → 确认预约</b>；约满可候补；推荐在首页；评价在结束使用之后。</div>
-  <div class="section-row"><h3>统一后台原型 <span class="count">8 页</span></h3></div>
+  <div class="section-row"><h3>统一后台原型 <span class="count">列表 + 优化页</span></h3></div>
   <div class="index-grid">
-    <a class="index-card" href="admin-overview-risk.html"><div class="tag">PHASE 1 · 智能</div><h3>场馆概览 · 风险提示</h3><p>对应 /manage/overview。工作台新增器材健康度风险列表。</p></a>
+    <a class="index-card" href="admin-overview-risk.html"><div class="tag">PHASE 1 · 智能</div><h3>场馆概览 · 风险提示</h3><p>对应场馆概览。工作台新增器材健康度风险列表。</p></a>
+    <a class="index-card" href="admin-equipment.html"><div class="tag">现系统列表</div><h3>器材管理</h3><p>器材列表；健康度从档案或概览风险进入。</p></a>
+    <a class="index-card" href="admin-reservations.html"><div class="tag">现系统列表</div><h3>预约管理</h3><p>预约列表，含候补与未到场跟进。</p></a>
+    <a class="index-card" href="admin-issues.html"><div class="tag">现系统列表</div><h3>维修工单</h3><p>工单列表，再进入详情受理 / 执行 / 验收。</p></a>
     <a class="index-card" href="admin-warranty.html"><div class="tag">PHASE 1 · 保修</div><h3>保修台账</h3><p>对应保养与保修页中的保修台账能力升级。</p></a>
-    <a class="index-card" href="admin-health-detail.html"><div class="tag">PHASE 1 · 智能</div><h3>器材健康度详情</h3><p>从概览风险列表或器材档案进入。</p></a>
-    <a class="index-card" href="admin-care-dynamic.html"><div class="tag">PHASE 1 · 保养</div><h3>动态保养提醒</h3><p>对应 /manage/care，在周期计划上叠加使用/风险触发。</p></a>
-    <a class="index-card" href="admin-issue-warranty.html"><div class="tag">PHASE 1 · 保修</div><h3>报修受理 · 保修判断</h3><p>对应 /manage/issues/{id} 受理环节。</p></a>
+    <a class="index-card" href="admin-health-detail.html?eq=A2"><div class="tag">PHASE 1 · 智能</div><h3>器材健康度详情</h3><p>从概览风险列表或器材档案进入。</p></a>
+    <a class="index-card" href="admin-care-dynamic.html"><div class="tag">PHASE 1 · 保养</div><h3>动态保养提醒</h3><p>在周期计划上叠加使用/风险触发。</p></a>
+    <a class="index-card" href="admin-issue-warranty.html"><div class="tag">PHASE 1 · 保修</div><h3>报修受理 · 保修判断</h3><p>工单详情受理环节（WX21 示例）。</p></a>
     <a class="index-card" href="admin-inspection.html"><div class="tag">PHASE 2 · 巡检</div><h3>巡检任务列表</h3><p>新增菜单「巡检任务」，异常可转工单。</p></a>
-    <a class="index-card" href="admin-inspection-detail.html"><div class="tag">PHASE 2 · 巡检</div><h3>巡检执行 · 异常转工单</h3><p>从巡检列表进入执行页。</p></a>
+    <a class="index-card" href="admin-inspection-detail.html"><div class="tag">PHASE 2 · 巡检</div><h3>巡检执行 · 异常转工单</h3><p>从巡检列表进入执行页（IP-231 / B1）。</p></a>
     <a class="index-card" href="admin-stats.html"><div class="tag">PHASE 2 · 统计</div><h3>数据统计加强</h3><p>在概览统计之上加强排行与导出。</p></a>
   </div>
-  <div class="section-row" style="margin-top:28px"><h3>会员前台原型 <span class="count">4 页</span></h3></div>
+  <div class="section-row" style="margin-top:28px"><h3>会员前台原型 <span class="count">含列表与办理</span></h3></div>
   <div class="index-grid">
-    <a class="index-card" href="member-home-recommend.html"><div class="tag">PHASE 3 · 推荐</div><h3>首页 · 个性化推荐</h3><p>对应 /app/home。推荐卡可进入已选器材详情选时段，或去器材列表。</p></a>
-    <a class="index-card" href="member-catalog.html"><div class="tag">PHASE 3 · 预约</div><h3>器材预约 · 先选器材</h3><p>对应 /app/equipment。预约第一步：从列表选择器材。</p></a>
-    <a class="index-card" href="member-waitlist.html"><div class="tag">PHASE 3 · 预约</div><h3>器材详情 · 选时段 / 候补</h3><p>对应 /app/equipment/{id}。选日期时段确认；约满可候补。</p></a>
-    <a class="index-card" href="member-rate.html"><div class="tag">PHASE 3 · 评价</div><h3>我的预约 · 结束后评价</h3><p>对应 /app/reservations。列表 + 结束使用后的状态评价。</p></a>
+    <a class="index-card" href="member-home-recommend.html"><div class="tag">PHASE 3 · 推荐</div><h3>首页 · 个性化推荐</h3><p>推荐卡可进入已选器材详情选时段，或去器材列表。</p></a>
+    <a class="index-card" href="member-catalog.html"><div class="tag">PHASE 3 · 预约</div><h3>器材预约 · 先选器材</h3><p>预约第一步：从列表选择器材。</p></a>
+    <a class="index-card" href="member-waitlist.html?eq=C3"><div class="tag">PHASE 3 · 预约</div><h3>器材详情 · 选时段 / 候补</h3><p>选日期时段确认；约满可候补。支持 ?eq= 切换器材。</p></a>
+    <a class="index-card" href="member-rate.html"><div class="tag">PHASE 3 · 评价</div><h3>我的预约 · 结束后评价</h3><p>列表 + 办理入口 + 结束使用后的状态评价。</p></a>
+    <a class="index-card" href="member-reservation-detail.html"><div class="tag">办理示意</div><h3>预约详情 · 签到 / 改约 / 结束</h3><p>从「我的预约」进入，展示签到、结束、改约、取消。</p></a>
+    <a class="index-card" href="member-messages.html"><div class="tag">消息</div><h3>站内消息</h3><p>候补空档通知与预约提醒。</p></a>
+    <a class="index-card" href="member-report.html"><div class="tag">报修示意</div><h3>提交报修</h3><p>器材详情 / 明显异常评价后的报修入口。</p></a>
   </div>
   <div class="panel" style="margin-top:28px">
     <h3>预约操作顺序（对齐现系统）</h3>
-    <p class="small muted" style="margin-top:10px;line-height:1.9">首页 / 导航「器材预约」→ <b>器材列表（先选器材）</b> → <b>器材详情（选日期与时段）</b> → 确认预约；时段已满 → 加入候补。使用：我的预约 → 签到 / 结束 → 状态评价。维保：健康度 / 动态保养 / 巡检 → 报修受理保修判断 → 统计回流工作台。</p>
+    <p class="small muted" style="margin-top:10px;line-height:1.9">首页 / 导航「器材预约」→ <b>器材列表（先选器材）</b> → <b>器材详情（选日期与时段）</b> → 确认预约；时段已满 → 加入候补。使用：我的预约 → <b>查看与办理</b>（签到 / 改约 / 取消 / 结束）→ 结束后状态评价。维保：健康度 / 动态保养 / 巡检 → 报修受理保修判断 → 统计回流工作台。</p>
   </div>
 </main></div>
 </body></html>
