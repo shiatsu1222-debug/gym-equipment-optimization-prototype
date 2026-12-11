@@ -130,7 +130,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 </ul>
 <hr />
 <h3>3.2 器材健康度 / 故障风险（优化 2）</h3>
-<p><strong>角色</strong>：工作台对 OPS/SUPER 展示全场优先列表；TECH 仅见授权范围内器材。</p>
+<p><strong>角色</strong>：工作台对 OPS/SUPER 展示全场优先列表；TECH 仅见授权范围内器材。维修人员的场馆概览只显示与自己任务相关的器材健康度，不显示全场的保修到期提醒。</p>
 <p><strong>规则算法（建议值，可配置）</strong></p>
 <ul>
 <li>基准分 <code>S0 = 100</code>。  </li>
@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <p><strong>功能说明</strong></p>
 <ul>
 <li>保留原 <code>interval_days</code> 周期。  </li>
-<li>新增触发：   1. 自上次保养执行后，使用登记次数 ≥ 类型阈值； 2. 健康度进入高/优先，或保养已逾期。</li>
+<li>新增触发：   1. 自上次保养执行后，使用登记次数 ≥ 类型阈值； 2. 健康度低于 60（进入高风险或「优先检查」），或保养已逾期。</li>
 <li>触发后更新「建议执行日」或生成提醒任务，<strong>不自动停用器材</strong>。</li>
 </ul>
 <p><strong>数据设计</strong></p>
@@ -221,7 +221,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <p>#### 4.2 未到场限制</p>
 <ul>
 <li>统计近 30 天 <code>NO_SHOW</code> 次数；建议阈值 3 次 → 限制新预约 7 天（可配置）。  </li>
-<li>限制期间可查看与取消已有预约；管理员可解锁并记审计。</li>
+<li>限制期间不能新建预约，也不能加入候补；仍可查看与取消已有预约。管理员可解锁并记审计。</li>
 </ul>
 <p>#### 4.3 使用后评价</p>
 <ul>
@@ -336,7 +336,7 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <tr><td>数据统计</td><td><strong>新增或增强</strong></td></tr>
 <tr><td>维修工单详情</td><td>保修判断与送修登记（现已有会员补充/反馈/复发区）</td></tr>
 <tr><td>器材详情</td><td>健康度入口</td></tr>
-<tr><td>角色可见性</td><td>SUPER 不单独做页；TECH 不出现会员管理、意见反馈、预约管理、二维码、账号/角色管理</td></tr>
+<tr><td>角色可见性</td><td>SUPER 不单独做页；TECH 不出现会员管理、意见反馈、预约管理、二维码、账号/角色管理。维修人员的场馆概览只显示与自己任务相关的器材健康度，不显示全场的保修到期提醒</td></tr>
 </table>
 <h3>4.2 会员前台</h3>
 <table>
