@@ -45,12 +45,12 @@
 </div>
 <div class="notice">规则说明：健康度由近 90 天报修、复发故障、保养逾期、是否过保、使用强度、异常评价加权扣分。低于 40 分列入「优先检查」，40–59 分为高风险。</div>
 <div class="two-col">
-  <section class="panel">
-    <div class="section-row"><h3>建议优先检查的器材 <span class="count">2 台</span></h3>
+  <section class="panel" id="ov-risk">
+    <div class="section-row"><h3 id="ov-risk-title">建议优先检查的器材 <span class="count">2 台</span></h3>
       <span><a class="text-link" href="admin-health-detail.html?eq=A2">健康度说明 →</a>
       <a class="text-link" href="admin-stats.html" style="margin-left:12px">数据统计 →</a></span></div>
     <a class="task-row" href="admin-health-detail.html?eq=A2"><div><strong>商用跑步机 A2</strong><small>EQ-RUN-02 · 健康度 18 · 优先检查</small></div><div><span class="badge urgent">优先检查</span><div class="risk-bar high"><i style="width:82%"></i></div></div></a>
-    <a class="task-row" href="admin-health-detail.html?eq=B1"><div><strong>史密斯架 B1</strong><small>EQ-SMITH-01 · 健康度 52 · 高风险</small></div><div><span class="badge warn">建议巡检</span><div class="risk-bar mid"><i></i></div></div></a>
+    <a class="task-row" data-tech-related="1" href="admin-health-detail.html?eq=B1"><div><strong>史密斯架 B1</strong><small>EQ-SMITH-01 · 健康度 52 · 高风险</small></div><div><span class="badge warn">建议巡检</span><div class="risk-bar mid"><i></i></div></div></a>
   </section>
   <section class="panel">
     <div class="section-row"><h3>今日待办</h3><a class="text-link" href="admin-inspection.html">巡检任务 →</a></div>
@@ -67,7 +67,7 @@
     <a class="task-row" href="admin-care-dynamic.html"><div><strong>动感单车 C3</strong><small>使用达阈值，保养提前</small></div><span class="badge warn">动态保养</span></a>
     <a class="task-row" href="admin-care-dynamic.html"><div><strong>跑步机 A2</strong><small>健康度触发 · 立即安排</small></div><span class="badge urgent">风险触发</span></a>
   </section>
-  <section class="panel">
+  <section class="panel" data-scope="venue">
     <div class="section-row"><h3>保修即将到期</h3><a class="text-link" href="admin-warranty.html">台账 →</a></div>
     <a class="task-row" href="admin-warranty.html"><div><strong>划船机 D1</strong><small>EQ-ROW-01 · 保修 12 天后到期</small></div><span class="badge info">保修提醒</span></a>
   </section>
