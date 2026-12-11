@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巡检任务 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav><a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-warranty.html"><span class="symbol">▣</span>保修台账</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养计划</a>
+<a class="nav-link active" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<a class="nav-link" href="admin-stats.html"><span class="symbol">▥</span>数据统计</a></nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>巡检任务</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>维修人员</strong><small>TECH · 3001</small></div></div>
+  </div>
+</header>
+<main class="main">
+<div class="page-intro"><div><div class="eyebrow">INSPECTION TASKS</div><h2>按检查项执行巡检，异常可转报修</h2><p>设计文档已规划、尚未实现；本原型补齐任务列表与执行入口。</p></div>
+<a class="btn" href="admin-inspection-detail.html">进入晚班巡检 →</a></div>
+<div class="stats">
+  <div class="stat-card featured"><div class="stat-label">我的待执行</div><b>3</b><small>含逾期 1</small></div>
+  <div class="stat-card"><div class="stat-label">执行中</div><b>1</b><small>力量区抽检</small></div>
+  <div class="stat-card"><div class="stat-label">本周已完成</div><b>8</b><small>异常转工单 2</small></div>
+  <div class="stat-card"><div class="stat-label">全场待分派</div><b>2</b><small>管理员可见</small></div>
+</div>
+<div class="filter-bar">
+  <div class="field"><label>状态</label><select><option>全部</option><option selected>待执行</option><option>执行中</option><option>已完成</option></select></div>
+  <div class="field"><label>区域</label><select><option>全部</option><option>有氧区</option><option selected>力量区</option></select></div>
+  <div class="field grow"><label>搜索</label><input placeholder="任务名 / 器材"></div>
+  <button class="btn">筛选</button>
+</div>
+<section class="panel">
+  <a class="task-row" href="admin-inspection-detail.html"><div><strong>力量区晚班巡检 · IP-231</strong><small>计划 2026-12-11 · 检查项 8 · 负责人 3001</small></div><div><span class="badge warn">待执行</span></div></a>
+  <a class="task-row" href="admin-inspection-detail.html"><div><strong>有氧区跑带抽检 · IP-228</strong><small>计划 2026-12-10 · 已逾期 1 天</small></div><div><span class="badge urgent">逾期</span></div></a>
+  <div class="task-row"><div><strong>单车区周检 · IP-220</strong><small>2026-12-09 完成 · 异常转 WX19</small></div><span class="badge ok">已完成</span></div>
+</section>
+<section class="panel" style="margin-top:18px">
+  <div class="section-row"><h3>检查项模板（示例）</h3><span class="count">力量器械通用</span></div>
+  <div class="chip">外观与标识</div><div class="chip">螺栓紧固</div><div class="chip">配重与滑轨</div><div class="chip">安全销/护罩</div><div class="chip">异常声响</div>
+  <p class="tiny muted" style="margin-top:12px">管理员可按区域维护模板；执行页逐项勾选正常/异常。</p>
+</section>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+</body></html>
