@@ -52,12 +52,12 @@
   <article class="res-card">
     <div class="date"><small>今天</small><b>✓</b></div>
     <div style="flex:1"><div class="eyebrow" style="margin:0">R41 / EQ-RUN-02</div><h3>商用跑步机 A2</h3><p class="small muted">17:00–17:30 · 已签到并结束 · 28 分钟</p></div>
-    <div style="text-align:right"><span class="badge ok">已完成</span></div>
+    <div style="text-align:right"><span class="badge ok">已完成</span><div style="margin-top:8px"><button class="btn outline small" type="button" data-rate="R41">评价器材状态</button></div></div>
   </article>
   <article class="res-card">
     <div class="date"><small>12/09</small><b>✓</b></div>
     <div style="flex:1"><div class="eyebrow" style="margin:0">R35 / EQ-RUN-01</div><h3>商用跑步机 A1</h3><p class="small muted">19:00–19:30 · 已完成</p></div>
-    <div style="text-align:right"><span class="badge ok">已完成</span></div>
+    <div style="text-align:right"><span class="badge ok">已完成</span><div style="margin-top:8px"><button class="btn outline small" type="button" data-rate="R35">评价器材状态</button></div></div>
   </article>
 </div>
 <div id="panel-cancel" hidden>
@@ -85,22 +85,22 @@
 </div>
 
 <section class="panel" style="margin-top:8px;max-width:820px" id="rate-box">
-  <div class="page-intro" style="margin-bottom:12px"><div><div class="eyebrow">POST-USE FEEDBACK</div><h2 style="font-size:22px">R41 已结束使用 · 花 10 秒反馈器材状态</h2><p>入口：预约详情「结束本次使用」之后。</p></div>
-  <span class="intro-tag">跑步机 A2</span></div>
-  <div class="task-row" style="border:0;padding-top:0"><div><strong>商用跑步机 A2</strong><small>2026-12-11 17:00–17:30 · 已签到并主动结束 · 登记时长 28 分钟</small></div><span class="badge ok">已结束</span></div>
+  <div class="page-intro" style="margin-bottom:12px"><div><div class="eyebrow">POST-USE FEEDBACK</div><h2 style="font-size:22px" id="rate-title">R41 已结束使用 · 花 10 秒反馈器材状态</h2><p>入口：预约详情「结束本次使用」之后。</p></div>
+  <span class="intro-tag" id="rate-tag">跑步机 A2</span></div>
+  <div class="task-row" style="border:0;padding-top:0"><div><strong id="rate-eq">商用跑步机 A2</strong><small id="rate-meta">2026-12-11 17:00–17:30 · 已签到并主动结束 · 登记时长 28 分钟</small></div><span class="badge ok">已结束</span></div>
   <h3 style="margin-top:8px">器材状态如何？</h3>
   <div class="rate-option">
     <label><input type="radio" name="r" value="ok" checked> 一切正常</label>
     <label><input type="radio" name="r" value="mild"> 轻微异常</label>
     <label><input type="radio" name="r" value="bad"> 明显异常（建议报修）</label>
   </div>
-  <div class="field"><label>补充说明（可选）</label><textarea id="rate-note">跑带偶发打滑感，不影响完成本次，但希望场馆检查。</textarea></div>
+  <div class="field"><label>补充说明（可选）</label><textarea id="rate-note" placeholder="可补充器材使用中的情况（可选）"></textarea></div>
   <p class="small muted" style="margin:10px 0">选择「明显异常」提交后可继续报修；「轻微异常」仅通知管理员并记入健康度，不自动建工单。</p>
   <div id="rate-ok" class="flash-ok">评价已提交。</div>
   <div id="rate-repair" class="notice red" hidden>检测到「明显异常」。建议继续提交报修，方便场馆跟进。
-    <div class="actions" style="margin-top:8px"><a class="btn small" href="member-report.html?eq=A2&from=rate">去提交报修 →</a></div>
+    <div class="actions" style="margin-top:8px"><a class="btn small" href="member-report.html?eq=A2&from=rate" id="rate-report">去提交报修 →</a></div>
   </div>
-  <div class="actions"><button class="btn" type="button" id="btn-rate">提交评价</button><button class="btn outline" type="button" onclick="showToast('已跳过，可稍后在历史预约评价')">下次再说</button></div>
+  <div class="actions"><button class="btn" type="button" id="btn-rate">提交评价</button><button class="btn outline" type="button" onclick="showToast('已跳过，可稍后在「历史预约」中评价')">下次再说</button></div>
 </section>
 <div class="footer-nav"><a href="index.html">← 返回目录</a><a href="member-catalog.html">再去预约</a><a href="member-messages.html">消息中心</a></div>
 </main></div>
@@ -132,12 +132,37 @@ if (tab === 'wait') showPanel('current');
 else if (tab === 'history') showPanel('history');
 else if (tab === 'cancel') showPanel('cancel');
 else if (tab === 'usage') showPanel('usage');
+
+var RATE = {
+  R41: { title: 'R41 已结束使用 · 花 10 秒反馈器材状态', tag: '跑步机 A2', eq: '商用跑步机 A2', meta: '2026-12-11 17:00–17:30 · 已签到并主动结束 · 登记时长 28 分钟' },
+  R35: { title: 'R35 已完成 · 反馈器材状态', tag: '跑步机 A1', eq: '商用跑步机 A1', meta: '2026-12-09 19:00–19:30 · 已完成' }
+};
+var rateCur = 'R41';
+function openRate(id){
+  var d = RATE[id]; if (!d) return;
+  rateCur = id;
+  document.getElementById('rate-title').textContent = d.title;
+  document.getElementById('rate-tag').textContent = d.tag;
+  document.getElementById('rate-eq').textContent = d.eq;
+  document.getElementById('rate-meta').textContent = d.meta;
+  document.querySelector('input[name=r][value=ok]').checked = true;
+  document.getElementById('rate-note').value = '';
+  document.getElementById('rate-ok').classList.remove('show');
+  document.getElementById('rate-repair').hidden = true;
+  var box = document.getElementById('rate-box');
+  box.hidden = false;
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('[data-rate]').forEach(function(b){
+  b.addEventListener('click', function(){ openRate(b.getAttribute('data-rate')); });
+});
 document.getElementById('btn-rate').addEventListener('click', function(){
   var v = (document.querySelector('input[name=r]:checked') || {}).value;
   document.getElementById('rate-ok').classList.add('show');
-  document.getElementById('rate-ok').textContent = '评价已提交（' + (v==='ok'?'一切正常':v==='mild'?'轻微异常':'明显异常') + '）。';
+  document.getElementById('rate-ok').textContent = rateCur + ' 评价已提交（' + (v==='ok'?'一切正常':v==='mild'?'轻微异常':'明显异常') + '）。';
   var rep = document.getElementById('rate-repair');
   if (v === 'bad') { rep.hidden = false; }
+  var rl = document.getElementById('rate-report'); if (rl) rl.href = 'member-report.html?eq=' + (rateCur === 'R35' ? 'A1' : 'A2') + '&from=rate';
   else { rep.hidden = true; }
   showToast('评价已提交');
 });
