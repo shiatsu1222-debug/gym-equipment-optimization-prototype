@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link active" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>保修台账</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>保修台账</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor" id="actor-box"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -37,7 +37,7 @@
 <main class="main">
 
 <div class="page-intro"><div><div class="eyebrow">WARRANTY LEDGER</div><h2>把保修从「一个日期」升级成台账</h2><p>分类查看在保、即将到期、已过保；记录厂家送修与返修结果。</p></div>
-<div class="actions"><button class="btn outline small" type="button" onclick="showToast('台账导出已开始（演示）')">导出台账</button><a class="btn small" href="admin-issue-d1.html">＋ 登记送修</a></div></div>
+<div class="actions"><button class="btn outline small" type="button" onclick="showToast('台账导出已开始')">导出台账</button><a class="btn small" href="admin-issue-d1.html">＋ 登记送修</a></div></div>
 <div class="stats">
   <div class="stat-card featured"><div class="stat-label">在保</div><b>14</b><small>含即将到期 3 台</small></div>
   <div class="stat-card"><div class="stat-label">即将到期（≤30天）</div><b>3</b><small>建议联系厂家确认续保</small></div>
@@ -91,12 +91,12 @@
 </table>
 </section>
 <section class="panel" style="margin-top:18px">
-  <h3>送修记录示例（椭圆机 E2 · WX20）</h3>
+  <h3>送修记录（椭圆机 E2 · WX20）</h3>
   <div class="task-row"><div><strong>WX20 · 显示屏闪烁</strong><small>2026-12-08 送修 · 快递单 SF123456 · 厂家受理号 HN-8891</small></div><span class="badge info">处理中</span></div>
   <div class="task-row"><div><strong>返修结果（待填）</strong><small>返修日期、更换配件、是否收费、验收结论</small></div><a class="btn small" href="admin-issue-wx20.html">填写返修</a></div>
 </section>
 <div id="tech-banner" class="notice" hidden>当前为维修人员只读查看：仅显示是否在保与送修进度，不提供「登记送修」；完整联系方式已脱敏。</div>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
