@@ -100,3 +100,28 @@ h2{font-size:28px;line-height:1.4;letter-spacing:-.5px}h3{font-size:17px;line-he
 .index-card h3{margin-bottom:8px}.index-card p{font-size:12px;color:var(--muted)}
 .phase{display:inline-block;background:var(--soft);color:var(--brand-dark);padding:2px 8px;border-radius:6px;font-size:10px;margin-left:8px}
 @media(max-width:980px){.sidebar{display:none}.workspace,.member-shell .workspace{margin-left:0}.stats,.two-col,.three-col,.card-grid,.hero,.summary-strip,.index-grid{grid-template-columns:1fr}}
+
+/* v2-flow */
+.back{display:inline-flex;color:var(--brand);font-size:12px;font-weight:600;margin-bottom:12px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.step{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--muted)}
+.step.on{background:var(--soft);border-color:#cfe0c9;color:var(--brand-dark);font-weight:700}
+.step .n{width:18px;height:18px;border-radius:50%;background:#e8eee5;display:grid;place-items:center;font-size:10px;font-weight:700}
+.step.on .n{background:var(--brand);color:#fff}
+.category-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;color:#607264}
+.tab.active{background:var(--soft);border-color:#cfe0c9;color:var(--brand-dark);font-weight:700}
+.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.device-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.device-card .art{height:120px;background:#edf2e9;display:grid;place-items:center;font-size:42px;position:relative}
+.device-card .art .status{position:absolute;top:10px;left:10px}
+.device-card .body{padding:14px 16px}
+.device-card .meta{font-size:11px;color:var(--muted)}
+.device-card .avail{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #eef2eb;font-size:11px;color:#6d8a5f}
+.result-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.booking-summary{padding:12px 14px;background:#f7f9f5;border-radius:10px;font-size:13px;margin:12px 0}
+.res-card{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
+.res-card .date{width:64px;height:64px;border-radius:12px;background:#edf2e9;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.res-card .date b{font-size:18px;color:var(--brand-dark)}
+.res-card .date small{font-size:10px;color:var(--muted)}
+@media(max-width:980px){.device-grid{grid-template-columns:1fr}}
