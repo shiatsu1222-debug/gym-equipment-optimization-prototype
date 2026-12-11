@@ -15,64 +15,35 @@ blockquote{border-left:4px solid #cfe0d3;margin:12px 0;padding:4px 14px;color:#4
 hr{border:none;border-top:1px solid #e2ece4;margin:28px 0}
 </style></head><body>
 <div class="top"><b>健身房器械预约和保修智能管理 · 功能优化方案</b><a href="index.html">查看可点击原型 →</a></div>
-<div class="wrap"><h1>健身房器械预约和保修智能管理 · 系统功能优化方案</h1>
-<blockquote>
-<p>文档版本：2026-12-11<br />
-适用项目：<code>gym-management-system</code>（Spring Boot 本地演示毕设）<br />
-配套产出：<code>原型/</code> 静态 HTML、<code>截图/</code>、本方案 Word/Markdown<br />
-说明：本文描述的是<strong>待实现的功能优化方案与原型</strong>，不是声称这些功能已经上线。现状描述基于仓库文档与代码结构。</p>
-</blockquote>
+<div class="wrap">
+<h1>健身房器械预约和保修智能管理 · 系统功能优化方案</h1>
+<blockquote><p>文档版本：2026-12-11（对齐 Codex 最新统一后台全链路复审）  <br />
+适用项目：<code>gym-management-system</code>（Spring Boot 本地演示毕设）  <br />
+配套产出：可点击原型 <code>site-v2/</code>、本方案 Markdown/网页  <br />
+说明：本文描述的是<strong>待实现的功能优化方案与原型</strong>，不是声称优化项已经上线。<strong>现状</strong>以 2026-12-11 Codex 源码与《统一后台全链路复审与前后台衔接》为准；优化项建立在已具备能力之上，不把已实现功能写成缺口。超级管理员与其他后台角色共用同一套后台，本方案不为 SUPER 单独做页面。</p></blockquote>
 <hr />
 <h2>1. 现状概述（基于现有实现）</h2>
 <h3>1.1 已具备的能力</h3>
 <table>
-<thead>
-<tr>
-<th>领域</th>
-<th>现状要点</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>角色与入口</td>
-<td>会员前台 + 统一管理后台；后台角色 SUPER / OPS / TECH，权限矩阵与会话校验已落地</td>
-</tr>
-<tr>
-<td>预约</td>
-<td>30 分钟档、30/60 分钟、提前 7 天、冲突校验、签到/结束/未到场释放、改约、故障取消联动</td>
-</tr>
-<tr>
-<td>报修与维修</td>
-<td>会员报修 → 受理派单 → 接单 → 提交结果 → 验收/退回返工；工单事件与站内消息</td>
-</tr>
-<tr>
-<td>保养</td>
-<td><code>equipment_care_plan</code> + <code>equipment_care_execution</code>；固定周期提醒；执行需人工停用才影响预约</td>
-</tr>
-<tr>
-<td>保修</td>
-<td>仅 <code>equipment.warranty_until</code> 日期字段；保养页以「保修期限台账」列表展示在保/过期，<strong>无厂家送修闭环</strong></td>
-</tr>
-<tr>
-<td>统计</td>
-<td>概览指标、近 7 天预约趋势、器材状态分布等；<strong>缺少使用率/故障率排行与导出加强</strong></td>
-</tr>
-<tr>
-<td>会员体验</td>
-<td>五导航、收藏、规则助手（明确未接大模型）、意见反馈</td>
-</tr>
-<tr>
-<td>巡检</td>
-<td><strong>多角色设计文档已规划，系统尚未实现</strong></td>
-</tr>
-</tbody>
+<tr><th>领域</th><th>现状要点</th></tr>
+<tr><td>角色与入口</td><td>会员前台 + <strong>统一管理后台</strong>（SUPER / OPS / TECH 共用同一套页面与登录）；权限目录 <strong>17 项</strong>（含新增 <code>MEMBER_MANAGE</code>）；SUPER 固定全权限，其他角色只看到被授权菜单；服务器独立校验，直接输入地址不能绕过</td></tr>
+<tr><td>会员管理（后台）</td><td>已实现开通 / 维护资料 / 重置密码 / 停用；停用前须处理未结束预约；重置与停用撤销旧会话；姓名修改同步已登录会员会话；TECH <strong>无</strong> <code>MEMBER_MANAGE</code></td></tr>
+<tr><td>预约与使用</td><td>30 分钟档、签到/结束/未到场释放、改约、故障取消联动；后台 <strong>预约使用详情</strong> 展示签到登记、结束来源、登记时长、改约双向关联；管理员可说明原因取消/中止进行中使用（ADMIN 来源）；历史预约不补造签到或时长</td></tr>
+<tr><td>报修与维修</td><td>会员报修 → 受理派单 → 接单 → 两轮提交 → 验收/退回；工单含会员补充 / 撤回 / 处理反馈 / 复发关联；补充与反馈递增资料版本，旧页面操作冲突保护（409）并通知当前负责人</td></tr>
+<tr><td>会员意见反馈（后台）</td><td>筛选 / 检索 / 分页；处理人、回复时间、版本与回复历史；冲突保护；回复站内通知；<strong>旧回复未知作者及时间保留 NULL</strong>，文案为「历史原回复（处理人未记录）」「历史回复未记录时间」，不伪造；TECH 无意见入口且不广播新意见</td></tr>
+<tr><td>保养</td><td>周期计划 + 执行记录；<strong>按后台账号派单</strong>并通知负责人；执行以登录身份登记；查看范围先过滤再取最近记录；执行需人工停用才影响预约</td></tr>
+<tr><td>保修</td><td>仅 <code>equipment.warranty_until</code> 日期字段；保养页「保修期限台账」展示在保/过期；<strong>无厂家送修闭环</strong>（仍为本方案优化项）</td></tr>
+<tr><td>统计</td><td>概览指标、近 7 天预约趋势、器材状态分布等；<strong>缺少使用率/故障率排行与导出加强</strong>（优化项）</td></tr>
+<tr><td>会员前台</td><td>五导航、收藏、规则助手（明确未接大模型）、意见提交、报修补充/撤回/反馈、改约等</td></tr>
+<tr><td>账号安全与体验</td><td>表单内错误保留输入可重试；写前权限复核与审计；后台错误页保留本角色导航；消息打开再核权限</td></tr>
+<tr><td>巡检</td><td><strong>多角色设计文档已规划，系统尚未实现</strong>（优化项）</td></tr>
 </table>
 <h3>1.2 与题目的缺口</h3>
 <p>题目为「<strong>预约和保修智能管理</strong>」。当前产品名与文案偏「预约与报修」：</p>
 <ol>
 <li><strong>保修</strong>：有字段、无完整台账与厂家处理流程。  </li>
 <li><strong>智能</strong>：助手为规则查询；缺少可答辩的可解释智能（健康度、动态保养、推荐等）。  </li>
-<li><strong>维保链</strong>：预约—使用—巡检—保养—报修—维修已部分打通，<strong>巡检缺环</strong>，评价与候补未做。</li>
+<li><strong>维保链</strong>：预约—使用—保养—报修—维修已打通（含会员补充/反馈与保养账号派单），<strong>巡检缺环</strong>；候补、使用评价、健康度/动态保养、厂家送修台账、统计排行仍为本方案优化项。</li>
 </ol>
 <h3>1.3 技术约束（方案需遵守）</h3>
 <ul>
@@ -93,7 +64,7 @@ hr{border:none;border-top:1px solid #e2ece4;margin:28px 0}
 <li>统计支持排行与导出，支撑论文效果分析。</li>
 </ol>
 <h3>2.1 闭环总览</h3>
-<pre><code class="language-text">预约 → 签到/使用/结束 →（可选）状态评价
+<pre><code>预约 → 签到/使用/结束 →（可选）状态评价
         ↓ 使用登记累计
    健康度评分 / 动态保养阈值
         ↓
@@ -103,8 +74,7 @@ hr{border:none;border-top:1px solid #e2ece4;margin:28px 0}
         ↓
    维修接单/验收 → 器材恢复
         ↓
-   统计排行与工作台风险回流
-</code></pre>
+   统计排行与工作台风险回流</code></pre>
 <p>候补与未到场限制作用在「预约」环节；推荐作用在会员发现空档环节。</p>
 <hr />
 <h2>3. 七项优化详细设计</h2>
@@ -125,7 +95,7 @@ hr{border:none;border-top:1px solid #e2ece4;margin:28px 0}
 <li>改：工单详情增加「保修判断」卡片；器材档案保修区链到台账。</li>
 </ul>
 <p><strong>数据设计（贴合现表）</strong></p>
-<pre><code class="language-sql">-- 扩展器材保修档案（建议）
+<pre><code>-- 扩展器材保修档案（建议）
 ALTER TABLE equipment
   ADD COLUMN warranty_vendor VARCHAR(100) NULL,
   ADD COLUMN warranty_contact VARCHAR(100) NULL,
@@ -150,8 +120,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
   updated_at DATETIME NOT NULL,
   FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id),
   FOREIGN KEY (issue_id) REFERENCES equipment_maintain(maintain_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-</code></pre>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
 <p><strong>与现有衔接</strong>：送修开案时走与受理相同的器材锁与预约取消策略；返修关闭且无其他阻断原因时才恢复正常。</p>
 <p><strong>验收标准</strong></p>
 <ul>
@@ -168,56 +137,17 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <li>扣分因子（建议，落地时设封顶防止重复惩罚）：</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>因子</th>
-<th>建议计算</th>
-<th>建议扣分</th>
-<th>封顶</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>近 90 天报修次数</td>
-<td>完成/进行中工单数（不含已驳回/已撤回）</td>
-<td>每次 −15</td>
-<td>−45</td>
-</tr>
-<tr>
-<td>同器材同部位/关联复发</td>
-<td><code>related_issue_id</code> 或同关键词复发</td>
-<td>每次 −20</td>
-<td>−20</td>
-</tr>
-<tr>
-<td>保养逾期</td>
-<td><code>due_date &lt; today</code> 且 ACTIVE</td>
-<td>−25</td>
-<td>−25</td>
-</tr>
-<tr>
-<td>已过保</td>
-<td><code>warranty_until &lt; today</code></td>
-<td>−10</td>
-<td>−10</td>
-</tr>
-<tr>
-<td>近 30 天使用次数偏高</td>
-<td>超过类型阈值的 20%/50%/80%</td>
-<td>−4/−8/−12</td>
-<td>−12</td>
-</tr>
-<tr>
-<td>近 14 天会员「异常评价」</td>
-<td>见优化 4</td>
-<td>每次 −5</td>
-<td>−15</td>
-</tr>
-</tbody>
+<tr><th>因子</th><th>建议计算</th><th>建议扣分</th><th>封顶</th></tr>
+<tr><td>近 90 天报修次数</td><td>完成/进行中工单数（不含已驳回/已撤回）</td><td>每次 −15</td><td>−45</td></tr>
+<tr><td>同器材同部位/关联复发</td><td><code>related_issue_id</code> 或同关键词复发</td><td>每次 −20</td><td>−20</td></tr>
+<tr><td>保养逾期</td><td><code>due_date &lt; today</code> 且 ACTIVE</td><td>−25</td><td>−25</td></tr>
+<tr><td>已过保</td><td><code>warranty_until &lt; today</code></td><td>−10</td><td>−10</td></tr>
+<tr><td>近 30 天使用次数偏高</td><td>超过类型阈值的 20%/50%/80%</td><td>−4/−8/−12</td><td>−12</td></tr>
+<tr><td>近 14 天会员「异常评价」</td><td>见优化 4</td><td>每次 −5</td><td>−15</td></tr>
 </table>
 <ul>
 <li>最终分 <code>max(0, S0 − Σ)</code>。  </li>
-<li>等级建议：80–100 低；60–79 中；40–59 高；&lt;40 优先检查（工作台置顶）。</li>
+<li>等级建议：80–100 低；60–79 中；40–59 高；&amp;lt;40 优先检查（工作台置顶）。</li>
 </ul>
 <p><strong>页面改动</strong></p>
 <ul>
@@ -225,15 +155,14 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <li>器材健康度详情：分数、构成、建议动作（原型：<code>admin-health-detail.html</code>）。</li>
 </ul>
 <p><strong>数据设计</strong></p>
-<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS equipment_health_snapshot (
+<pre><code>CREATE TABLE IF NOT EXISTS equipment_health_snapshot (
   equipment_id INT PRIMARY KEY,
   score INT NOT NULL,
   level VARCHAR(16) NOT NULL,       -- LOW/MID/HIGH/PRIORITY
   factors_json VARCHAR(2000) NOT NULL,
   calculated_at DATETIME NOT NULL,
   FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-</code></pre>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
 <p>可用定时任务（已有 30s 周期任务可挂接）或列表读取时惰性刷新；答辩强调<strong>规则可解释</strong>，不是黑盒模型。</p>
 <p><strong>验收标准</strong></p>
 <ul>
@@ -246,18 +175,15 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <p><strong>功能说明</strong></p>
 <ul>
 <li>保留原 <code>interval_days</code> 周期。  </li>
-<li>新增触发：<br />
-  1. 自上次保养执行后，使用登记次数 ≥ 类型阈值；<br />
-  2. 健康度进入高/优先，或保养已逾期。  </li>
+<li>新增触发：   1. 自上次保养执行后，使用登记次数 ≥ 类型阈值； 2. 健康度进入高/优先，或保养已逾期。</li>
 <li>触发后更新「建议执行日」或生成提醒任务，<strong>不自动停用器材</strong>。</li>
 </ul>
 <p><strong>数据设计</strong></p>
-<pre><code class="language-sql">ALTER TABLE equipment_care_plan
+<pre><code>ALTER TABLE equipment_care_plan
   ADD COLUMN usage_threshold INT NULL,          -- 空则用类型默认
   ADD COLUMN usage_count_baseline INT NOT NULL DEFAULT 0,
   ADD COLUMN dynamic_due_date DATE NULL,
-  ADD COLUMN trigger_reason VARCHAR(200) NOT NULL DEFAULT '';
-</code></pre>
+  ADD COLUMN trigger_reason VARCHAR(200) NOT NULL DEFAULT '';</code></pre>
 <p>类型默认阈值建议：跑步机/椭圆 80；单车 100；力量 120（见原型表）。</p>
 <p><strong>页面</strong>：保养页区分「周期 / 使用触发 / 风险触发」徽章（原型：<code>admin-care-dynamic.html</code>）。</p>
 <p><strong>验收标准</strong></p>
@@ -268,14 +194,15 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <hr />
 <h3>3.4 预约优化：候补、未到场限制、使用评价（优化 4）</h3>
 <p><strong>角色</strong>：会员发起；管理员看候补与异常评价；系统发消息。</p>
-<h4>4.1 候补</h4>
-<p><strong>入口顺序对齐现系统预约流程：</strong>会员先进入「器材预约」列表（<code>/app/equipment</code>）选择器材 → 进入该器材详情（<code>/app/equipment/{id}</code>）选择日期与时段 → 确认预约；<strong>仅当所选时段已满</strong>时，在该器材详情页出现「加入候补」。原型页：<code>member-catalog.html</code> → <code>member-waitlist.html</code>。</p>
+<p><strong>与现系统关系</strong>：后台已有预约使用详情、未到场筛选/登记与改约关联；本项是在此之上增加候补队列、未到场次数限制与使用后评价，不重复实现签到/结束来源。</p>
+<p>#### 4.1 候补</p>
 <ul>
+<li><strong>入口顺序对齐现系统预约流程</strong>：会员先进入「器材预约」列表（<code>/app/equipment</code>）选择器材 → 进入该器材详情（<code>/app/equipment/{id}</code>）选择日期与时段 → 确认预约；<strong>仅当所选时段已满</strong>时，在该器材详情页出现「加入候补」。</li>
 <li>时段已满时可加入候补队列（同会员同时段同器材仅一条）。  </li>
 <li>原预约取消/未到场释放后，按队列顺序发站内消息；限时确认（建议开场前通知，确认窗口 10–15 分钟，可配置）。  </li>
 <li>超时顺延下一位；不静默改写他人预约。</li>
 </ul>
-<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS equipment_reservation_waitlist (
+<pre><code>CREATE TABLE IF NOT EXISTS equipment_reservation_waitlist (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   equipment_id INT NOT NULL,
   member_account INT NOT NULL,
@@ -290,19 +217,18 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
   created_at DATETIME NOT NULL,
   UNIQUE KEY uq_wait_member_slot(member_account, equipment_id, slot_start, slot_end),
   UNIQUE KEY uq_wait_request(member_account, request_key)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-</code></pre>
-<h4>4.2 未到场限制</h4>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
+<p>#### 4.2 未到场限制</p>
 <ul>
 <li>统计近 30 天 <code>NO_SHOW</code> 次数；建议阈值 3 次 → 限制新预约 7 天（可配置）。  </li>
 <li>限制期间可查看与取消已有预约；管理员可解锁并记审计。</li>
 </ul>
-<h4>4.3 使用后评价</h4>
+<p>#### 4.3 使用后评价</p>
 <ul>
 <li>已结束且有使用登记的预约，可评：正常 / 轻微异常 / 明显异常。  </li>
 <li>明显异常可引导报修；轻微异常只通知 OPS 并进入健康度因子。  </li>
 </ul>
-<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS equipment_usage_rating (
+<pre><code>CREATE TABLE IF NOT EXISTS equipment_usage_rating (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   reservation_id BIGINT NOT NULL UNIQUE,
   equipment_id INT NOT NULL,
@@ -311,8 +237,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
   comment VARCHAR(500) NOT NULL DEFAULT '',
   created_at DATETIME NOT NULL,
   FOREIGN KEY (reservation_id) REFERENCES equipment_reservation(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-</code></pre>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
 <p><strong>原型</strong>：<code>member-waitlist.html</code>、<code>member-rate.html</code>。</p>
 <p><strong>验收标准</strong></p>
 <ul>
@@ -329,7 +254,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <li>过滤：维修中/停用/报废；与本人已约冲突；当日无空档则推荐邻近空档或同类替代。  </li>
 <li>文案必须写清「依据收藏/历史/空闲」，不写「AI 认为你适合」。</li>
 </ol>
-<p><strong>页面</strong>：会员首页推荐卡（原型：<code>member-home-recommend.html</code>）。可与规则助手共用查询服务。</p>
+<p><strong>页面</strong>：会员首页推荐卡（原型：<code>member-home-recommend.html</code>）；预约仍走器材列表 <code>member-catalog.html</code> → 详情 <code>member-waitlist.html</code>。可与规则助手共用查询服务。</p>
 <p><strong>验收标准</strong>：换账号后推荐随本人历史变化；无历史时退回「空闲较好的开放器材」。</p>
 <hr />
 <h3>3.6 巡检（优化 6）</h3>
@@ -343,7 +268,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <li>巡检完成不关闭维修工单、不代替验收。</li>
 </ol>
 <p><strong>数据设计</strong></p>
-<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS inspection_template (
+<pre><code>CREATE TABLE IF NOT EXISTS inspection_template (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   category VARCHAR(40) NOT NULL DEFAULT '',
@@ -379,8 +304,7 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
   note VARCHAR(1000) NOT NULL DEFAULT '',
   related_issue_id INT NULL,
   FOREIGN KEY (task_id) REFERENCES inspection_task(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-</code></pre>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
 <p><strong>权限建议</strong>：<code>INSPECT_VIEW</code> / <code>INSPECT_WRITE</code> / <code>INSPECT_EXECUTE</code>（范围 ALL/ASSIGNED），默认 OPS 写、TECH 执行。</p>
 <p><strong>原型</strong>：<code>admin-inspection.html</code>、<code>admin-inspection-detail.html</code>。</p>
 <p><strong>验收标准</strong>：异常转单生成可打开的工单；权限外账号 403；重复点击不产生双工单（幂等键）。</p>
@@ -401,65 +325,26 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <h2>4. 页面与导航改动汇总</h2>
 <h3>4.1 统一后台</h3>
 <table>
-<thead>
-<tr>
-<th>菜单</th>
-<th>动作</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>场馆概览</td>
-<td>增加风险列表、保修到期、动态保养待办</td>
-</tr>
-<tr>
-<td>保修台账</td>
-<td><strong>新增</strong></td>
-</tr>
-<tr>
-<td>保养计划</td>
-<td>增加动态触发展示（原页增强）</td>
-</tr>
-<tr>
-<td>巡检任务</td>
-<td><strong>新增</strong></td>
-</tr>
-<tr>
-<td>数据统计</td>
-<td><strong>新增或增强</strong></td>
-</tr>
-<tr>
-<td>维修工单详情</td>
-<td>保修判断与送修登记</td>
-</tr>
-<tr>
-<td>器材详情</td>
-<td>健康度入口</td>
-</tr>
-</tbody>
+<tr><th>菜单</th><th>动作</th></tr>
+<tr><td>场馆概览</td><td>增加风险列表、保修到期、动态保养待办（现系统已有使用/意见待办）</td></tr>
+<tr><td>会员管理</td><td><strong>已实现</strong>（开通/维护/重置/停用）；优化原型对齐展示，非新建能力</td></tr>
+<tr><td>会员意见反馈</td><td><strong>已实现</strong>（筛选分页、处理人/时间、历史与冲突保护）；优化原型对齐展示</td></tr>
+<tr><td>预约管理 / 使用详情</td><td><strong>已实现</strong>使用详情；优化项在列表叠加候补与未到场限制跟进</td></tr>
+<tr><td>保修台账</td><td><strong>新增</strong>（厂家送修闭环；现仅有期限台账）</td></tr>
+<tr><td>保养计划</td><td>增加动态触发展示；现系统已有账号派单</td></tr>
+<tr><td>巡检任务</td><td><strong>新增</strong></td></tr>
+<tr><td>数据统计</td><td><strong>新增或增强</strong></td></tr>
+<tr><td>维修工单详情</td><td>保修判断与送修登记（现已有会员补充/反馈/复发区）</td></tr>
+<tr><td>器材详情</td><td>健康度入口</td></tr>
+<tr><td>角色可见性</td><td>SUPER 不单独做页；TECH 不出现会员管理、意见反馈、预约管理、二维码、账号/角色管理</td></tr>
 </table>
 <h3>4.2 会员前台</h3>
 <table>
-<thead>
-<tr>
-<th>页面</th>
-<th>动作</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>首页</td>
-<td>推荐卡</td>
-</tr>
-<tr>
-<td>器材详情</td>
-<td>满员候补</td>
-</tr>
-<tr>
-<td>我的预约</td>
-<td>结束后评价入口；候补中状态</td>
-</tr>
-</tbody>
+<tr><th>页面</th><th>对应现系统</th><th>动作</th></tr>
+<tr><td>首页</td><td><code>/app/home</code></td><td>推荐卡；可进入已选器材详情或器材列表</td></tr>
+<tr><td>器材预约列表</td><td><code>/app/equipment</code></td><td><strong>先选择要预约的器材</strong></td></tr>
+<tr><td>器材详情</td><td><code>/app/equipment/{id}</code></td><td>选日期与时段并确认；满员候补</td></tr>
+<tr><td>我的预约</td><td><code>/app/reservations</code></td><td>列表办理；结束后评价；候补中状态</td></tr>
 </table>
 <hr />
 <h2>5. 优先级与实施顺序</h2>
@@ -470,12 +355,12 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <li>动态保养字段与提醒  </li>
 </ol>
 <h3>阶段 B（约 1 周）— 补维保链与论文数据</h3>
-<ol start="4">
+<ol>
 <li>巡检模板/任务/转单  </li>
 <li>统计排行与导出  </li>
 </ol>
 <h3>阶段 C（约 1 周）— 体验加分</h3>
-<ol start="6">
+<ol>
 <li>候补 + 未到场限制  </li>
 <li>使用评价 + 首页推荐  </li>
 </ol>
@@ -500,7 +385,8 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <li><strong>保修与维修分离</strong>：厂家送修是保修台账案件，可关联工单，但不取代验收状态机。  </li>
 <li><strong>巡检不替代维修</strong>：只负责发现与转单。  </li>
 <li><strong>使用次数口径</strong>：以预约使用登记为准，页面与论文均需声明非传感器磨损。  </li>
-<li><strong>权限</strong>：新能力尽量复用 CARE_/ISSUE_/EQUIPMENT_ 模式，巡检单列权限以免 TECH 过权。  </li>
+<li><strong>权限</strong>：现目录 17 项（含 <code>MEMBER_MANAGE</code>）。新能力尽量复用 CARE_/ISSUE_/EQUIPMENT_ 模式，巡检单列权限以免 TECH 过权；SUPER 共用后台全权限，不为 SUPER 单独做界面。  </li>
+<li><strong>旧回复不补造</strong>：意见历史中未知处理人/时间保持「未记录」文案，与现系统一致。  </li>
 </ol>
 <hr />
 <h2>8. 不确定之处（实现前需与导师/学校确认）</h2>
@@ -512,68 +398,25 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 </ol>
 <hr />
 <h2>9. 配套原型索引</h2>
-<p>本地打开：<code>优化方案/原型/index.html</code></p>
+<p>本地打开：<code>site-v2/index.html</code>（网页方案：<code>site-v2/plan.html</code>）</p>
 <table>
-<thead>
-<tr>
-<th>文件</th>
-<th>对应优化</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>admin-overview-risk.html</td>
-<td>2</td>
-</tr>
-<tr>
-<td>admin-equipment.html / admin-reservations.html / admin-issues.html</td>
-<td>现系统列表壳</td>
-</tr>
-<tr>
-<td>admin-warranty.html</td>
-<td>1</td>
-</tr>
-<tr>
-<td>admin-health-detail.html</td>
-<td>2</td>
-</tr>
-<tr>
-<td>admin-care-dynamic.html</td>
-<td>3</td>
-</tr>
-<tr>
-<td>admin-issue-warranty.html</td>
-<td>1</td>
-</tr>
-<tr>
-<td>admin-inspection.html / admin-inspection-detail.html</td>
-<td>6</td>
-</tr>
-<tr>
-<td>admin-stats.html</td>
-<td>7</td>
-</tr>
-<tr>
-<td>member-home-recommend.html</td>
-<td>5</td>
-</tr>
-<tr>
-<td>member-catalog.html</td>
-<td>4 · 先选器材</td>
-</tr>
-<tr>
-<td>member-waitlist.html</td>
-<td>4</td>
-</tr>
-<tr>
-<td>member-rate.html / member-reservation-detail.html</td>
-<td>4 · 评价与办理</td>
-</tr>
-<tr>
-<td>member-messages.html / member-report.html</td>
-<td>候补通知 / 报修入口</td>
-</tr>
-</tbody>
+<tr><th>文件</th><th>对应</th></tr>
+<tr><td>admin-overview-risk.html</td><td>优化 2</td></tr>
+<tr><td>admin-warranty.html</td><td>优化 1</td></tr>
+<tr><td>admin-health-detail.html</td><td>优化 2</td></tr>
+<tr><td>admin-care-dynamic.html</td><td>优化 3（含现系统账号派单示意）</td></tr>
+<tr><td>admin-issue-warranty.html</td><td>优化 1</td></tr>
+<tr><td>admin-inspection.html / admin-inspection-detail.html</td><td>优化 6</td></tr>
+<tr><td>admin-stats.html</td><td>优化 7</td></tr>
+<tr><td>admin-members.html / admin-member-detail.html</td><td><strong>现系统已实现</strong> · 对齐展示</td></tr>
+<tr><td>admin-member-feedback.html</td><td><strong>现系统已实现</strong> · 含历史原回复文案</td></tr>
+<tr><td>admin-reservation-detail.html</td><td><strong>现系统已实现</strong> · 使用详情对齐</td></tr>
+<tr><td>admin-issue-wx16.html</td><td>现系统已完成工单示意（无接单/提交）</td></tr>
+<tr><td>member-home-recommend.html</td><td>优化 5</td></tr>
+<tr><td>member-waitlist.html</td><td>优化 4</td></tr>
+<tr><td>member-rate.html</td><td>优化 4</td></tr>
 </table>
 <hr />
-<p><em>本文与静态原型仅供毕设功能规划与界面评审；演示数据均标注「原型演示数据」。</em></p><p style="margin-top:36px"><a href="index.html" style="color:#1f6b3a">→ 进入可点击原型首页</a></p></div></body></html>
+<p><em>本文与静态原型仅供毕设功能规划与界面评审；演示数据均标注「原型演示数据」。</em></p>
+</div>
+</body></html>
