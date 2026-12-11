@@ -201,6 +201,13 @@
         if (h2) h2.textContent = "今天的任务，从这里开始";
         if (p) p.textContent = "按当前授权展示分配给本人（3001）的工单、保养与巡检任务，以及相关器材的健康度提示。";
       }
+      // 健康度：只列与本人任务相关的器材（A2：WX18 维修中、IP-228 巡检、A2 保养；B1：IP-231 巡检、B1 保养），不作为全场风险列表
+      var rt = document.getElementById("ov-risk-title");
+      if (rt) rt.innerHTML = '与我的任务相关的器材健康度 <span class="count">2 台</span>';
+      var b1 = document.querySelector('#ov-risk a[href^="admin-health-detail.html?eq=B1"] small');
+      if (b1) b1.textContent = "EQ-SMITH-01 · 健康度 52 · 高风险 · 关联巡检 IP-231";
+      var a2 = document.querySelector('#ov-risk a[href^="admin-health-detail.html?eq=A2"] small');
+      if (a2) a2.textContent = "EQ-RUN-02 · 健康度 18 · 优先检查 · 关联工单 WX18";
       var todo = document.querySelector("main h3");
       document.querySelectorAll("main h3").forEach(function (h) { if (h.textContent.trim() === "今日待办") h.textContent = "我的待办"; });
     }
