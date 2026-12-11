@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
 <a class="nav-link active" href="admin-members.html"><span class="symbol">♙</span>会员管理</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
 <a class="nav-link" href="admin-member-feedback.html"><span class="symbol">✉</span>会员意见反馈</a>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>会员管理</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>会员管理</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 21:56 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -41,11 +41,11 @@
 <form class="panel filter-bar" onsubmit="return false">
   <div class="field grow"><label for="member-keyword">账号 / 姓名 / 手机</label><input id="member-keyword" maxlength="100" placeholder="试试 202500788 或 李乐"></div>
   <div class="field"><label for="member-state">账号状态</label><select id="member-state"><option value="">全部</option><option value="enabled">启用</option><option value="disabled">停用</option></select></div>
-  <button class="btn" type="button" onclick="showToast('已按条件查询（演示）')">查询</button>
+  <button class="btn" type="button" onclick="showToast('已按条件查询')">查询</button>
   <a href="admin-members.html" class="text-link">重置</a>
 </form>
 <section class="panel table-panel">
-  <div class="section-row"><h3>查询到 3 位会员</h3><span class="small muted">最多展示200条，请用关键词定位 · 原型演示数据</span></div>
+  <div class="section-row"><h3>查询到 3 位会员</h3><span class="small muted">最多展示200条，请用关键词定位</span></div>
   <div class="table-scroll"><table>
     <thead><tr><th>会员账号 / 姓名</th><th>联系方式</th><th>状态</th><th>操作</th></tr></thead>
     <tbody>
@@ -55,10 +55,10 @@
     </tbody>
   </table></div>
 </section>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <dialog id="member-create-dialog" class="dialog">
-  <form method="dialog" onsubmit="showToast('已开通会员账号（演示）')">
+  <form method="dialog" onsubmit="showToast('已开通会员账号')">
     <div class="dialog-head"><h2>开通会员账号</h2><button type="button" class="dialog-close" id="close-create" aria-label="关闭">×</button></div>
     <div class="form-grid">
       <div class="field"><label for="new-member-account">会员账号</label><input id="new-member-account" type="number" min="1000" required></div>
