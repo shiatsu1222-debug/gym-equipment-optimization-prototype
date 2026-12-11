@@ -75,19 +75,52 @@
 <script>
 function showToast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}
 (function(){
-  var id=new URLSearchParams(location.search).get('id')||'41';
+  var params=new URLSearchParams(location.search);
+  var wait=params.get('wait');
+  if(wait){
+    var waits={
+      'C3':{eyebrow:'WAITLIST / 候补',eq:'动感单车 C3',meta:'EQ-BIKE-03 / 有氧区 C03',member:'李乐 / 202500788',mid:'202500788',slot:'今晚 2026-12-11 19:00–19:30 · 队列第 3'},
+      'A1':{eyebrow:'WAITLIST / 候补',eq:'跑步机 A1',meta:'EQ-RUN-01 / 有氧区 A01',member:'赵同学',mid:'',slot:'今晚 2026-12-11 19:30 · 队列第 1'}
+    };
+    var w=waits[wait];
+    var main=document.querySelector('main.main');
+    if(!w){ main.innerHTML='<a class="back" href="admin-reservations.html">← 返回预约管理</a><div class="notice">找不到该候补记录。</div>'; return; }
+    main.innerHTML='<a class="back" href="admin-reservations.html">← 返回预约管理</a>'+
+      '<div class="page-intro"><div><div class="eyebrow">'+w.eyebrow+'</div><h2>'+w.eq+'</h2><p>'+w.meta+'</p></div><span class="badge warn">候补中</span></div>'+
+      '<div class="two-col"><section class="panel"><h3>候补信息</h3><dl class="details-list">'+
+      '<dt>候补会员</dt><dd>'+w.member+(w.mid?' <a class="text-link" href="admin-member-detail.html?id='+w.mid+'">会员资料 →</a>':'')+'</dd>'+
+      '<dt>候补时段</dt><dd>'+w.slot+'</dd>'+
+      '<dt>候补状态</dt><dd>候补中 · 等待空档通知</dd>'+
+      '<dt>预约记录</dt><dd>尚未生成预约，候补确认占档后才会生成预约</dd>'+
+      '</dl></section><section class="panel"><h3>候补规则</h3>'+
+      '<p class="record-hint">候补不是预约，没有签到、结束或使用登记。</p>'+
+      '<ul class="small" style="margin:12px 0 0;padding-left:18px;line-height:1.7;color:#5b6c5d">'+
+      '<li>仅当时段已满时可加入候补；同会员同时段同器材仅一条。</li>'+
+      '<li>原预约取消或未到场释放后，按队列顺序发站内消息，会员需在 10–15 分钟内确认占档（方案建议值，可配置）。</li>'+
+      '<li>超时未确认则顺延下一位，不静默改写他人预约。</li></ul>'+
+      '<div class="actions" style="margin-top:14px"><a class="text-link" href="admin-reservations.html">查看预约列表 →</a></div></section></div>'+
+      '<div class="footer-nav"><a href="index.html">← 返回目录</a></div>';
+    return;
+  }
+  var id=params.get('id')||'41';
   var data={
     '41':{eyebrow:'RESERVATION / R41',eq:'跑步机 A2',meta:'EQ-RUN-02 / 有氧区',st:'已完成',member:'李乐 / 202500788',mid:'202500788',slot:'2026-12-11 17:00–17:30',signed:'2026-12-11 17:02',endsrc:'本人结束',ended:'2026-12-11 17:30',mins:'28 分钟'},
     '42':{eyebrow:'RESERVATION / R42',eq:'史密斯架 B1',meta:'EQ-SMITH-01 / 力量区',st:'已预约',member:'李乐 / 202500788',mid:'202500788',slot:'2026-12-12 10:00–10:30',signed:'尚未登记',endsrc:'—',ended:'尚无结束登记',mins:'未产生实际使用登记',canCancel:true},
-    '38':{eyebrow:'RESERVATION / R38',eq:'跑步机 A1',meta:'EQ-RUN-01 / 有氧区',st:'未到场',member:'王同学 / 202509867',mid:'202509867',slot:'2026-12-11 15:00–15:30',signed:'尚未登记',endsrc:'未到场释放',ended:'尚无结束登记',mins:'未产生实际使用登记'}
+    '38':{eyebrow:'RESERVATION / R38',eq:'跑步机 A1',meta:'EQ-RUN-01 / 有氧区',st:'未到场',member:'王同学 / 202509867',mid:'202509867',slot:'2026-12-11 15:00–15:30',signed:'尚未登记',endsrc:'未到场释放',ended:'尚无结束登记',mins:'未产生实际使用登记'},
+    '36':{eyebrow:'RESERVATION / R36',eq:'划船机 D1',meta:'EQ-ROW-01 / 有氧区 D01',st:'未到场',member:'陈同学',mid:'',slot:'2026-12-11 11:00–11:30',signed:'尚未登记',endsrc:'未到场',ended:'尚无结束登记',mins:'未产生实际使用登记'}
   };
-  var r=data[id]||data['41'];
+  var r=data[id];
+  if(!r){
+    document.querySelector('main.main').innerHTML='<a class="back" href="admin-reservations.html">← 返回预约管理</a><div class="notice">找不到该预约记录'+(id?'（R'+String(id).replace(/[^0-9A-Za-z]/g,'')+'）':'')+'。</div>';
+    document.title='预约记录不存在';
+    return;
+  }
   document.getElementById('eyebrow').textContent=r.eyebrow;
   document.getElementById('eqname').textContent=r.eq;
   document.getElementById('eqmeta').textContent=r.meta;
   document.getElementById('st').textContent=r.st;
   document.getElementById('member').textContent=r.member;
-  document.querySelector('a.text-link').href='admin-member-detail.html?id='+r.mid;
+  var ml=document.querySelector('.details-list a.text-link'); if(r.mid){ml.href='admin-member-detail.html?id='+r.mid;}else{ml.remove();}
   document.getElementById('slot').textContent=r.slot;
   document.getElementById('signed').textContent=r.signed;
   document.getElementById('endsrc').textContent=r.endsrc;
