@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单详情 · 返修登记 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-equipment.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-reservations.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link active" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>后台账号</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♧</span>角色与权限</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+</nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>工单详情 · 返修登记</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+
+<a class="back" href="admin-issues.html">← 返回工单列表</a>
+<div class="page-intro"><div><div class="eyebrow">ISSUE · FACTORY RETURN</div><h2>WX20 · 椭圆机 E2 显示屏闪烁</h2><p>厂家处理中 · 登记返修结果与验收说明。</p></div>
+<span class="intro-tag">原型演示数据 · 状态：厂家处理中</span></div>
+<div class="notice">本单已于 2026-12-08 登记送修（快递 SF123456 · 厂家受理号 HN-8891）。与待处理新单无关。</div>
+<div class="two-col">
+  <section class="panel">
+    <h3>送修资料</h3>
+    <dl class="small" style="margin-top:12px;display:grid;grid-template-columns:90px 1fr;gap:8px">
+      <dt class="muted">器材</dt><dd>椭圆机 E2 / EQ-ELL-02</dd>
+      <dt class="muted">故障</dt><dd>显示屏间歇闪烁，触控偶发失灵</dd>
+      <dt class="muted">送修日</dt><dd>2026-12-08</dd>
+      <dt class="muted">预计返修</dt><dd>2026-12-15</dd>
+      <dt class="muted">保修</dt><dd>在保 · 截止 2027-04-18</dd>
+    </dl>
+    <div class="actions" style="margin-top:14px"><a class="text-link" href="admin-warranty.html">返回保修台账 →</a></div>
+  </section>
+  <section class="panel">
+    <h3>返修结果登记</h3>
+    <div class="filter-bar">
+      <div class="field"><label>实际返修日</label><input type="date" value="2026-12-15"></div>
+      <div class="field grow"><label>厂家处理结果</label><input placeholder="更换显示模组 / 检测正常 等" value="更换显示模组"></div>
+      <div class="field"><label>是否收费</label><select><option>保修免责</option><option>部分收费</option><option>自费</option></select></div>
+    </div>
+    <div class="field"><label>场馆验收说明</label><textarea placeholder="试运行结果、是否恢复预约…">待实物返回后试运行。</textarea></div>
+    <div class="actions" style="margin-top:12px"><button class="btn small" type="button" onclick="showToast('返修结果已保存（演示）')">保存返修结果</button></div>
+  </section>
+</div>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2200);}
+</script>
+</body></html>
