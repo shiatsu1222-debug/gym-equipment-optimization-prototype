@@ -10,14 +10,22 @@
 <aside class="sidebar">
   <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
   <div class="nav-label">场馆管理</div>
-  <nav><a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+  <nav>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
 <a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
 <a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
 <a class="nav-link" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
-<a class="nav-link" href="admin-warranty.html"><span class="symbol">▣</span>保修台账</a>
-<a class="nav-link active" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养计划</a>
+<a class="nav-link active" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<a class="nav-link" href="admin-stats.html"><span class="symbol">▥</span>数据统计</a></nav>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♙</span>后台账号</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♧</span>角色与权限</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">✉</span>会员意见反馈</span>
+</nav>
   <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
 </aside>
 <div class="workspace">
@@ -31,6 +39,7 @@
 <main class="main">
 <div class="page-intro"><div><div class="eyebrow">DYNAMIC CARE</div><h2>固定周期之外，按使用与风险提前保养</h2><p>沿用 equipment_care_plan；增加使用次数阈值与健康度触发。</p></div>
 <span class="intro-tag">原型演示数据</span></div>
+<div class="notice green">本页嵌在现有菜单「保养与保修」(/manage/care) 中：保留周期计划，叠加使用次数与健康度触发的动态提醒。</div>
 <div class="notice">动态触发不自动停用器材。影响使用的保养作业仍需人工停用，完成后再检查恢复条件（与现系统一致）。</div>
 <div class="stats">
   <div class="stat-card featured"><div class="stat-label">动态提前提醒</div><b>2</b><small>使用次数达阈值</small></div>
@@ -38,6 +47,7 @@
   <div class="stat-card"><div class="stat-label">风险升高触发</div><b>1</b><small>健康度 &lt; 60</small></div>
   <div class="stat-card"><div class="stat-label">我的待执行</div><b>4</b><small>分配给 3001</small></div>
 </div>
+<div class="category-row" style="display:flex;gap:8px;margin:0 0 16px"><a class="tab active" href="admin-care-dynamic.html" style="text-decoration:none">保养计划与动态提醒</a><a class="tab" href="admin-warranty.html" style="text-decoration:none">保修台账</a></div>
 <div class="card-grid">
   <article class="panel">
     <div class="section-row"><h3>动感单车 C3 清洁润滑</h3><span class="badge warn">使用触发</span></div>
