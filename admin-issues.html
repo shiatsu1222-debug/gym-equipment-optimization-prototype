@@ -39,23 +39,23 @@
 <div class="page-intro"><div><div class="eyebrow">MAINTENANCE</div><h2>先处理需要关注的故障</h2><p>按状态跟进工单；受理、接单、提交结果与验收在工单详情完成。</p></div>
 </div>
 <div class="category-row">
-  <a class="tab active" href="admin-issues.html">未结工单</a>
-  <a class="tab" href="admin-issues.html">待处理</a>
-  <a class="tab" href="admin-issues.html">维修中</a>
-  <a class="tab" href="admin-issues.html">待验收</a>
-  <a class="tab" href="admin-issues.html">已完成</a>
+  <a class="tab active" href="#" data-itab="open">未结工单</a>
+  <a class="tab" href="#" data-itab="待处理">待处理</a>
+  <a class="tab" href="#" data-itab="维修中">维修中</a>
+  <a class="tab" href="#" data-itab="待验收">待验收</a>
+  <a class="tab" href="#" data-itab="已完成">已完成</a>
 </div>
 <form class="filter-bar" onsubmit="return false">
-  <div class="field grow"><label>搜索</label><input placeholder="工单号、器材或描述"></div>
-  <button class="btn" type="button" onclick="showToast('已查询工单')">查询工单</button>
+  <div class="field grow"><label for="issue-q">搜索</label><input id="issue-q" placeholder="工单号、器材或描述"></div>
+  <button class="btn" type="button" id="issue-search">查询工单</button>
 </form>
 <section class="panel">
-  <a class="task-row" href="admin-issue-warranty.html"><div><strong>WX21 · 跑步机 A3</strong><small>扶手松动 · 待处理 · 会员报修</small></div><span class="badge warn">待处理</span></a>
-  <a class="task-row" href="admin-issue-wx20.html"><div><strong>WX20 · 椭圆机 E2</strong><small>显示屏闪烁 · 厂家处理中 · 预计返修 12-15</small></div><span class="badge info">厂家处理中</span></a>
-  <a class="task-row" href="admin-issue-b1.html"><div><strong>WX22 · 史密斯架 B1</strong><small>安全销回位异常 · 巡检 IP-231 转入 · 待处理</small></div><span class="badge warn">待处理</span></a>
-  <a class="task-row" data-assignee="3001" href="admin-issue-a2.html"><div><strong>WX18 · 跑步机 A2</strong><small>跑带异响 · 维修中 · 已派 3001</small></div><span class="badge">维修中</span></a>
-  <a class="task-row" data-assignee="3001" href="admin-issue-accept.html"><div><strong>WX19 · 动感单车 C3</strong><small>脚踏异响 · 待验收 · 第 2 轮结果</small></div><span class="badge info">待验收</span></a>
-  <a class="task-row" data-assignee="3001" href="admin-issue-wx16.html"><div><strong>WX16 · 跑步机 A2</strong><small>跑带异响（复发关联）· 已完成</small></div><span class="badge ok">已完成</span></a>
+  <a class="task-row" data-status="待处理" href="admin-issue-warranty.html"><div><strong>WX21 · 跑步机 A3</strong><small>扶手松动 · 待处理 · 会员报修</small></div><span class="badge warn">待处理</span></a>
+  <a class="task-row" data-status="厂家处理中" href="admin-issue-wx20.html"><div><strong>WX20 · 椭圆机 E2</strong><small>显示屏闪烁 · 厂家处理中 · 预计返修 12-15</small></div><span class="badge info">厂家处理中</span></a>
+  <a class="task-row" data-status="待处理" href="admin-issue-b1.html"><div><strong>WX22 · 史密斯架 B1</strong><small>安全销回位异常 · 巡检 IP-231 转入 · 待处理</small></div><span class="badge warn">待处理</span></a>
+  <a class="task-row" data-status="维修中" data-assignee="3001" href="admin-issue-a2.html"><div><strong>WX18 · 跑步机 A2</strong><small>跑带异响 · 维修中 · 已派 3001</small></div><span class="badge">维修中</span></a>
+  <a class="task-row" data-status="待验收" data-assignee="3001" href="admin-issue-accept.html"><div><strong>WX19 · 动感单车 C3</strong><small>脚踏异响 · 待验收 · 第 2 轮结果</small></div><span class="badge info">待验收</span></a>
+  <a class="task-row" data-status="已完成" data-assignee="3001" href="admin-issue-wx16.html"><div><strong>WX16 · 跑步机 A2</strong><small>跑带异响（原工单，后续 WX18 复发）· 已完成</small></div><span class="badge ok">已完成</span></a>
 </section>
 <div class="notice green" style="margin-top:16px">显示全部工单。待处理工单由管理员受理派单，待验收工单由管理员验收；打开「WX18」可查看维修执行进度。</div>
 <div class="footer-nav"><a href="index.html">← 返回目录</a></div>
@@ -63,6 +63,41 @@
 <div class="toast" id="toast"></div>
 <script>
 function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2200);}
+</script>
+<script>
+(function(){
+  var cur = 'open';
+  var tabs = document.querySelectorAll('.category-row [data-itab]');
+  function apply(toast){
+    var q = (document.getElementById('issue-q').value || '').trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('main .panel a.task-row').forEach(function(row){
+      var st = row.getAttribute('data-status');
+      var okTab = cur === 'open' ? st !== '已完成' : st === cur;
+      var okQ = !q || row.textContent.toLowerCase().indexOf(q) >= 0;
+      row.hidden = !(okTab && okQ);
+      if (!row.hidden) n++;
+    });
+    var empty = document.getElementById('issue-empty');
+    if (!empty) { empty = document.createElement('p'); empty.id = 'issue-empty'; empty.className = 'empty'; empty.textContent = '没有符合条件的工单。'; document.querySelector('main section.panel').appendChild(empty); }
+    empty.hidden = n > 0;
+    if (toast) showToast('查询结果：' + n + ' 条');
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      tabs.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      cur = t.getAttribute('data-itab');
+      apply(false);
+    });
+  });
+  document.getElementById('issue-search').addEventListener('click', function(){ apply(true); });
+  document.getElementById('issue-q').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); apply(true); } });
+  apply(false);
+  // 维修人员视角：role.js 会移除未派给本人的工单，这里按其可见范围重新统计
+  setTimeout(function(){ apply(false); }, 0);
+})();
 </script>
 <script src="assets/role.js"></script>
 </body></html>
