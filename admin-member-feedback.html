@@ -40,7 +40,7 @@
 <form class="panel filter-bar" onsubmit="return false">
   <div class="field grow"><label for="feedback-keyword">F号 / 会员 / 内容</label><input id="feedback-keyword" maxlength="100" placeholder="试试 F3 或 跑步机"></div>
   <div class="field"><label for="feedback-status">处理状态</label><select id="feedback-status"><option value="">全部</option><option>待处理</option><option>已回复</option></select></div>
-  <button class="btn" type="button" onclick="showToast('已查询反馈')">查询反馈</button>
+  <button class="btn" type="button" id="feedback-search">查询反馈</button>
   <a class="text-link" href="admin-member-feedback.html">重置</a>
 </form>
 
@@ -105,5 +105,31 @@
 <script src="assets/role.js"></script>
 <script>
 function showToast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}
+</script>
+<script>
+(function(){
+  var panels = Array.prototype.slice.call(document.querySelectorAll('main .feedback-panel'));
+  var pager = document.querySelector('.message-pagination span');
+  function statusOf(sec){ return sec.querySelector('.section-row .status, .section-row .badge').textContent.trim(); }
+  function apply(toast){
+    var q = (document.getElementById('feedback-keyword').value || '').trim().toLowerCase();
+    var st = document.getElementById('feedback-status').value;
+    var n = 0;
+    panels.forEach(function(sec){
+      var text = (sec.querySelector('h3').textContent + ' ' + sec.querySelector('p.small.muted').textContent + ' ' + sec.querySelector('p.preserve').textContent).toLowerCase();
+      var ok = (!q || text.indexOf(q) >= 0) && (!st || statusOf(sec) === st);
+      sec.hidden = !ok;
+      if (ok) n++;
+    });
+    var empty = document.getElementById('feedback-empty');
+    if (!empty) { empty = document.createElement('p'); empty.id = 'feedback-empty'; empty.className = 'empty'; empty.textContent = '没有符合条件的反馈。'; pager.parentNode.parentNode.insertBefore(empty, pager.parentNode); }
+    empty.hidden = n > 0;
+    pager.textContent = '第 1 / 1 页 · 共 ' + n + ' 条';
+    if (toast) showToast('查询结果：' + n + ' 条');
+  }
+  document.getElementById('feedback-search').addEventListener('click', function(){ apply(true); });
+  document.getElementById('feedback-keyword').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); apply(true); } });
+  document.getElementById('feedback-status').addEventListener('change', function(){ apply(false); });
+})();
 </script>
 </body></html>
