@@ -269,6 +269,7 @@ CREATE TABLE IF NOT EXISTS equipment_warranty_case (
 <h3>3.4 预约优化：候补、未到场限制、使用评价（优化 4）</h3>
 <p><strong>角色</strong>：会员发起；管理员看候补与异常评价；系统发消息。</p>
 <h4>4.1 候补</h4>
+<p><strong>入口顺序对齐现系统预约流程：</strong>会员先进入「器材预约」列表（<code>/app/equipment</code>）选择器材 → 进入该器材详情（<code>/app/equipment/{id}</code>）选择日期与时段 → 确认预约；<strong>仅当所选时段已满</strong>时，在该器材详情页出现「加入候补」。原型页：<code>member-catalog.html</code> → <code>member-waitlist.html</code>。</p>
 <ul>
 <li>时段已满时可加入候补队列（同会员同时段同器材仅一条）。  </li>
 <li>原预约取消/未到场释放后，按队列顺序发站内消息；限时确认（建议开场前通知，确认窗口 10–15 分钟，可配置）。  </li>
