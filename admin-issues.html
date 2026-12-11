@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维修工单 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-equipment.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-reservations.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link active" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>后台账号</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♧</span>角色与权限</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+</nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>维修工单</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+
+<div class="page-intro"><div><div class="eyebrow">MAINTENANCE</div><h2>先处理需要关注的故障</h2><p>按状态跟进工单；受理、接单、提交结果与验收在工单详情完成。</p></div>
+<span class="intro-tag">原型演示数据</span></div>
+<div class="category-row">
+  <a class="tab active" href="admin-issues.html">未结工单</a>
+  <a class="tab" href="admin-issues.html">待处理</a>
+  <a class="tab" href="admin-issues.html">维修中</a>
+  <a class="tab" href="admin-issues.html">待验收</a>
+  <a class="tab" href="admin-issues.html">已完成</a>
+</div>
+<form class="filter-bar" onsubmit="return false">
+  <div class="field grow"><label>搜索</label><input placeholder="工单号、器材或描述"></div>
+  <button class="btn" type="button" onclick="showToast('已查询工单（演示）')">查询工单</button>
+</form>
+<section class="panel">
+  <a class="task-row" href="admin-issue-warranty.html"><div><strong>WX21 · 跑步机 A3</strong><small>扶手松动 · 待处理 · 会员报修</small></div><span class="badge warn">待处理</span></a>
+  <a class="task-row" href="admin-issue-wx20.html"><div><strong>WX20 · 椭圆机 E2</strong><small>显示屏闪烁 · 厂家处理中 · 预计返修 12-15</small></div><span class="badge info">厂家处理中</span></a>
+  <a class="task-row" href="admin-issue-b1.html"><div><strong>WX22 · 史密斯架 B1</strong><small>安全销回位异常 · 巡检 IP-231 转入 · 待处理</small></div><span class="badge warn">待处理</span></a>
+  <a class="task-row" href="admin-issue-a2.html"><div><strong>WX18 · 跑步机 A2</strong><small>跑带异响 · 维修中 · 已派 3001</small></div><span class="badge">维修中</span></a>
+  <a class="task-row" href="admin-issue-accept.html"><div><strong>WX19 · 动感单车 C3</strong><small>脚踏异响 · 待验收 · 第 2 轮结果</small></div><span class="badge info">待验收</span></a>
+  <a class="task-row" href="admin-issue-a2.html"><div><strong>WX16 · 跑步机 A2</strong><small>跑带异响（复发关联）· 已完成</small></div><span class="badge ok">已完成</span></div>
+</section>
+<div class="notice green" style="margin-top:16px">维修人员视角：打开「WX18」可查看接单与提交结果示意。</div>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2200);}
+</script>
+</body></html>
