@@ -73,7 +73,7 @@
       if (it.roles.indexOf(tech ? "t" : "o") < 0) return;
       var cls = "nav-link" + (it.key === active ? " active" : "");
       if (it.href) html += '<a class="' + cls + '" href="' + withRole(it.href) + '"><span class="symbol">' + it.sym + "</span>" + it.label + "</a>\n";
-      else html += '<span class="' + cls + ' muted-nav" title="本原型未展开"><span class="symbol">' + it.sym + "</span>" + it.label + "</span>\n";
+      else html += '<span class="' + cls + ' muted-nav" ><span class="symbol">' + it.sym + "</span>" + it.label + "</span>\n";
     });
     nav.innerHTML = html;
   }
@@ -138,7 +138,7 @@
       // 直接输入地址进入创建页时，维修人员也不能创建
       buttonsByText(["创建任务"]).forEach(function (b) { b.remove(); });
       readonlyFields();
-      notice("维修人员视角：巡检任务由场馆管理员创建，维修人员负责执行。");
+      notice("巡检任务由场馆管理员创建，维修人员负责执行，此处仅可查看。");
     }
     if (file === "admin-issues.html") {
       // ISSUE_VIEW 范围为 ASSIGNED：只保留分配给本人（3001）的工单
@@ -146,7 +146,7 @@
         if (row.getAttribute("data-assignee") !== "3001") row.remove();
       });
       var n = document.querySelector(".notice.green");
-      if (n) n.textContent = "维修人员视角：仅显示分配给本人（3001）的工单示意；打开「WX18」可接单并提交维修结果。受理派单与验收由管理员完成。";
+      if (n) n.textContent = "仅显示分配给本人（3001）的工单。打开「WX18」可提交维修结果；受理派单与验收由管理员完成。";
     }
     // 受理派单 / 验收 / 登记送修 / 返修登记：维修人员默认无 ISSUE_PROCESS、ISSUE_REVIEW 权限，保持只读
     var mgr = {
@@ -162,7 +162,7 @@
       btns.forEach(function (b) { b.remove(); });
       if (file === "admin-issue-d1.html") removeAll('a.btn[href^="admin-warranty.html"]');
       readonlyFields();
-      notice("维修人员视角：本环节由场馆管理员处理（受理派单、验收、登记送修），此处仅可查看。", anchor);
+      notice("此环节由场馆管理员处理（受理派单、验收、登记送修），维修人员仅可查看。", anchor);
     }
   }
 
@@ -181,7 +181,42 @@
       if (h && /维修人员可操作项|当前为维修人员/.test(h.textContent)) h.textContent = "接单与提交维修结果由负责维修人员（3001）操作，管理员在此查看进度。";
       var t = document.querySelector("main h3");
       document.querySelectorAll("main h3").forEach(function (x) { if (/维修执行/.test(x.textContent)) x.textContent = "维修执行（进度查看）"; });
-      notice("场馆管理员视角：维修人员提交结果后，由管理员在待验收工单中验收。", anchor);
+      var ph = document.querySelector("main h3 + p.small.muted");
+      if (ph && /工单已接单/.test(ph.textContent)) ph.textContent = "工单已接单，维修人员（3001）正在维修中。维修人员提交结果后，由管理员验收。";
+      notice("维修人员提交结果后，由管理员在待验收工单中验收。", anchor);
+    }
+  }
+
+  function adjustTechScope() {
+    // 维修人员只看本人范围：场馆概览不显示全场预约统计和未派给本人的待办
+    if (file === "admin-overview-risk.html") {
+      var stats = document.getElementById("ov-stats");
+      if (stats) stats.remove();
+      document.querySelectorAll('main [data-scope="venue"]').forEach(function (e) { e.remove(); });
+      document.querySelectorAll('main [data-scope="tech"]').forEach(function (e) { e.hidden = false; });
+      var intro = document.getElementById("ov-intro");
+      if (intro) {
+        var h2 = intro.querySelector("h2"), p = intro.querySelector("p"), eb = intro.querySelector(".eyebrow");
+        if (eb) eb.textContent = "WORKSPACE / MY RESPONSIBILITIES";
+        if (h2) h2.textContent = "今天的任务，从这里开始";
+        if (p) p.textContent = "按当前授权展示分配给本人（3001）的工单、保养与巡检任务，以及相关器材的健康度提示。";
+      }
+      var todo = document.querySelector("main h3");
+      document.querySelectorAll("main h3").forEach(function (h) { if (h.textContent.trim() === "今日待办") h.textContent = "我的待办"; });
+    }
+    // 数据统计：维修人员只看本人任务，不显示全场排行与全场导出
+    if (file === "admin-stats.html") {
+      ["st-filter", "st-cards", "st-rank"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+      var t = document.getElementById("st-tech");
+      if (t) t.hidden = false;
+      var intro = document.getElementById("st-intro");
+      if (intro) {
+        var h2 = intro.querySelector("h2"), p = intro.querySelector("p");
+        if (h2) h2.textContent = "我的任务统计";
+        if (p) p.textContent = "汇总分配给本人（3001）的维修工单、保养与巡检任务及处理进度。";
+      }
+      var h1 = document.querySelector(".topbar h1");
+      if (h1) h1.textContent = "我的任务统计";
     }
   }
 
@@ -203,6 +238,7 @@
     buildNav();
     setActor();
     if (tech) adjustTech(); else adjustOps();
+    if (tech) adjustTechScope();
     denyTechBusiness();
     rewriteLinks();
   }
