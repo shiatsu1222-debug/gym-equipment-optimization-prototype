@@ -56,11 +56,11 @@
   <button class="btn" type="button" onclick="showToast('已查询预约（演示）')">查询</button>
 </form>
 <section class="panel" id="res-list">
-  <div class="task-row" data-kind="booked"><div><strong>R42 · 史密斯架 B1</strong><small>李乐 · 明天 10:00–10:30 · 待签到</small></div><span class="badge">已预约</span></div>
+  <a class="task-row" data-kind="booked" href="admin-reservation-detail.html?id=42"><div><strong>R42 · 史密斯架 B1</strong><small>李乐 · 明天 10:00–10:30 · 待签到</small></div><span class="badge">已预约</span></a>
   <div class="task-row" data-kind="wait"><div><strong>候补 · 动感单车 C3</strong><small>李乐 · 今晚 19:00–19:30 · 队列第 3</small></div><span class="badge warn">候补中</span></div>
-  <div class="task-row" data-kind="noshow"><div><strong>R38 · 跑步机 A1</strong><small>王同学 · 今日 15:00–15:30 · 未签到超时</small></div><div><span class="badge urgent">未到场</span><button class="btn small outline" type="button" onclick="showToast('已记录解锁申请（演示）')" style="margin-left:8px">解锁限制</button></div></div>
+  <div class="task-row" data-kind="noshow"><div><a class="text-link" href="admin-reservation-detail.html?id=38"><strong>R38 · 跑步机 A1</strong></a><small>王同学 · 今日 15:00–15:30 · 未签到超时 · 结束来源：未到场释放</small></div><div><span class="badge urgent">未到场</span><button class="btn small outline" type="button" onclick="showToast('已记录解锁申请（演示）')" style="margin-left:8px">解锁限制</button></div></div>
   <div class="task-row" data-kind="noshow"><div><strong>R36 · 划船机 D1</strong><small>陈同学 · 今日 11:00–11:30 · 未到场</small></div><span class="badge urgent">未到场</span></div>
-  <div class="task-row" data-kind="booked"><div><strong>R41 · 跑步机 A2</strong><small>李乐 · 今日 17:00–17:30 · 已结束</small></div><span class="badge ok">已完成</span></div>
+  <a class="task-row" data-kind="booked" href="admin-reservation-detail.html?id=41"><div><strong>R41 · 跑步机 A2</strong><small>李乐 · 今日 17:00–17:30 · 本人结束 · 28 分钟</small></div><span class="badge ok">已完成</span></a>
   <div class="task-row" data-kind="wait"><div><strong>候补 · 跑步机 A1</strong><small>赵同学 · 今晚 19:30 · 队列第 1</small></div><span class="badge warn">候补中</span></div>
 </section>
 <script>
