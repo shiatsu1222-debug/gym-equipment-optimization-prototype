@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link active" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>巡检任务</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>巡检任务</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -48,7 +48,7 @@
   <div class="field"><label>状态</label><select><option>全部</option><option selected>待执行</option><option>执行中</option><option>已完成</option></select></div>
   <div class="field"><label>区域</label><select><option>全部</option><option>有氧区</option><option selected>力量区</option></select></div>
   <div class="field grow"><label>搜索</label><input placeholder="任务名 / 器材"></div>
-  <button class="btn" type="button" onclick="showToast('已筛选巡检任务（演示）')">筛选</button>
+  <button class="btn" type="button" onclick="showToast('已筛选巡检任务')">筛选</button>
 </div>
 <section class="panel">
   <a class="task-row" href="admin-inspection-detail.html"><div><strong>力量区晚班巡检 · IP-231</strong><small>计划 2026-12-11 · 检查项 8 · 负责人 3001 · 史密斯架 B1</small></div><div><span class="badge warn">待执行</span></div></a>
@@ -56,11 +56,11 @@
   <div class="task-row"><div><strong>单车区周检 · IP-220</strong><small>2026-12-09 完成 · 异常转 WX19</small></div><span class="badge ok">已完成</span></div>
 </section>
 <section class="panel" style="margin-top:18px">
-  <div class="section-row"><h3>检查项模板（示例）</h3><span class="count">力量器械通用</span></div>
+  <div class="section-row"><h3>检查项模板</h3><span class="count">力量器械通用</span></div>
   <div class="chip">外观与标识</div><div class="chip">螺栓紧固</div><div class="chip">配重与滑轨</div><div class="chip">安全销/护罩</div><div class="chip">异常声响</div>
   <p class="tiny muted" style="margin-top:12px">管理员可按区域维护模板；执行页逐项勾选正常/异常。</p>
 </section>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
