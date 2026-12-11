@@ -17,18 +17,18 @@
 <a class="nav-link active" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>维修工单</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>维修工单</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -37,7 +37,7 @@
 <main class="main">
 
 <div class="page-intro"><div><div class="eyebrow">MAINTENANCE</div><h2>先处理需要关注的故障</h2><p>按状态跟进工单；受理、接单、提交结果与验收在工单详情完成。</p></div>
-<span class="intro-tag">原型演示数据</span></div>
+</div>
 <div class="category-row">
   <a class="tab active" href="admin-issues.html">未结工单</a>
   <a class="tab" href="admin-issues.html">待处理</a>
@@ -47,7 +47,7 @@
 </div>
 <form class="filter-bar" onsubmit="return false">
   <div class="field grow"><label>搜索</label><input placeholder="工单号、器材或描述"></div>
-  <button class="btn" type="button" onclick="showToast('已查询工单（演示）')">查询工单</button>
+  <button class="btn" type="button" onclick="showToast('已查询工单')">查询工单</button>
 </form>
 <section class="panel">
   <a class="task-row" href="admin-issue-warranty.html"><div><strong>WX21 · 跑步机 A3</strong><small>扶手松动 · 待处理 · 会员报修</small></div><span class="badge warn">待处理</span></a>
@@ -57,8 +57,8 @@
   <a class="task-row" data-assignee="3001" href="admin-issue-accept.html"><div><strong>WX19 · 动感单车 C3</strong><small>脚踏异响 · 待验收 · 第 2 轮结果</small></div><span class="badge info">待验收</span></a>
   <a class="task-row" data-assignee="3001" href="admin-issue-wx16.html"><div><strong>WX16 · 跑步机 A2</strong><small>跑带异响（复发关联）· 已完成</small></div><span class="badge ok">已完成</span></a>
 </section>
-<div class="notice green" style="margin-top:16px">场馆管理员视角：显示全部工单。待处理工单由管理员受理派单，待验收工单由管理员验收；打开「WX18」可查看维修执行进度。</div>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="notice green" style="margin-top:16px">显示全部工单。待处理工单由管理员受理派单，待验收工单由管理员验收；打开「WX18」可查看维修执行进度。</div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
