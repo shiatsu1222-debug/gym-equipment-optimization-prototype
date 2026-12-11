@@ -54,6 +54,7 @@
     if (!/^admin-[^/]*\.html$/.test(path)) return href;
     var p = new URLSearchParams(query.replace(/^\?/, ""));
     if (tech) p.set("role", "tech");
+    else if (TECH_DEFAULT[path.split("/").pop().toLowerCase()]) p.set("role", "ops"); // 默认维修人员的页面，管理员进入时显式带 role=ops
     else if (p.get("role") === "tech") p.delete("role");
     var s = p.toString();
     return path + (s ? "?" + s : "") + hash;
@@ -134,6 +135,10 @@
       notice("维修人员视角：巡检任务由场馆管理员创建，维修人员负责执行。");
     }
     if (file === "admin-issues.html") {
+      // ISSUE_VIEW 范围为 ASSIGNED：只保留分配给本人（3001）的工单
+      document.querySelectorAll("main .panel a.task-row").forEach(function (row) {
+        if (row.getAttribute("data-assignee") !== "3001") row.remove();
+      });
       var n = document.querySelector(".notice.green");
       if (n) n.textContent = "维修人员视角：仅显示分配给本人（3001）的工单示意；打开「WX18」可接单并提交维修结果。受理派单与验收由管理员完成。";
     }
@@ -167,7 +172,7 @@
       btns.forEach(function (b) { b.remove(); });
       readonlyFields(document.querySelectorAll("main .panel")[1]);
       var h = document.querySelector("main h3 + p.small.muted");
-      if (h && /维修人员可操作项/.test(h.textContent)) h.textContent = "接单与提交维修结果由负责维修人员（3001）操作，管理员在此查看进度。";
+      if (h && /维修人员可操作项|当前为维修人员/.test(h.textContent)) h.textContent = "接单与提交维修结果由负责维修人员（3001）操作，管理员在此查看进度。";
       var t = document.querySelector("main h3");
       document.querySelectorAll("main h3").forEach(function (x) { if (/维修执行/.test(x.textContent)) x.textContent = "维修执行（进度查看）"; });
       notice("场馆管理员视角：维修人员提交结果后，由管理员在待验收工单中验收。", anchor);
