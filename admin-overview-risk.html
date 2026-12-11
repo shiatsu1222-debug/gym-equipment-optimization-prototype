@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场馆概览 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav><a class="nav-link active" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-warranty.html"><span class="symbol">▣</span>保修台账</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养计划</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<a class="nav-link" href="admin-stats.html"><span class="symbol">▥</span>数据统计</a></nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>场馆概览</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+<div class="page-intro"><div><div class="eyebrow">OVERVIEW / SMART RISK</div><h2>今天的场馆，连风险也看清楚</h2><p>在原有待办之上，增加可解释的器材健康度与保修到期提示。</p></div><span class="intro-tag">原型演示数据</span></div>
+<div class="stats">
+  <div class="stat-card featured"><div class="stat-label">在册器材</div><b>24</b><small>正常 19 · 维修中 3 · 停用 2</small></div>
+  <div class="stat-card"><div class="stat-label">今日预约</div><b>38</b><small>未到场 2 · 候补等待 5</small></div>
+  <div class="stat-card"><div class="stat-label">未结工单</div><b>6</b><small>待接单 2 · 待验收 1</small></div>
+  <div class="stat-card"><div class="stat-label">保修即将到期</div><b>3</b><small>30 天内 · 见保修台账</small></div>
+</div>
+<div class="notice">规则说明：健康度由使用次数、近 90 天报修、复发故障、保养逾期、是否过保加权扣分（建议权重见方案文档）。低于 40 分列入「优先检查」，40–59 分为高风险。</div>
+<div class="two-col">
+  <section class="panel">
+    <div class="section-row"><h3>建议优先检查的器材 <span class="count">4 台</span></h3><a class="text-link" href="admin-health-detail.html">健康度说明 →</a></div>
+    <a class="task-row" href="admin-health-detail.html"><div><strong>商用跑步机 A2</strong><small>EQ-RUN-02 · 健康度 38 · 优先检查</small></div><div><span class="badge urgent">优先检查</span><div class="risk-bar high"><i></i></div></div></a>
+    <a class="task-row" href="admin-health-detail.html"><div><strong>史密斯架 B1</strong><small>EQ-SMITH-01 · 健康度 52 · 高风险</small></div><div><span class="badge warn">建议巡检</span><div class="risk-bar mid"><i></i></div></div></a>
+    <a class="task-row" href="admin-care-dynamic.html"><div><strong>动感单车 C3</strong><small>EQ-BIKE-03 · 使用达阈值，保养提前</small></div><div><span class="badge warn">动态保养</span></div></a>
+    <a class="task-row" href="admin-warranty.html"><div><strong>划船机 D1</strong><small>EQ-ROW-01 · 保修 12 天后到期</small></div><div><span class="badge info">保修提醒</span></div></a>
+  </section>
+  <section class="panel">
+    <div class="section-row"><h3>今日待办</h3><a class="text-link" href="admin-inspection.html">巡检任务 →</a></div>
+    <div class="task-row"><div><strong>待核实报修</strong><small>WX21 跑步机异响</small></div><span class="status">2</span></div>
+    <div class="task-row"><div><strong>待验收维修</strong><small>WX19 第 2 轮结果</small></div><span class="status">1</span></div>
+    <div class="task-row"><div><strong>巡检待执行</strong><small>力量区晚班巡检</small></div><span class="status">3</span></div>
+    <div class="task-row"><div><strong>动态保养提醒</strong><small>使用次数触发</small></div><span class="status">2</span></div>
+  </section>
+</div>
+<div class="panel" style="margin-top:18px">
+  <div class="section-row"><h3>风险原因速览（跑步机 A2）</h3><a class="btn small outline" href="admin-health-detail.html">查看详情</a></div>
+  <ul class="reason-list">
+    <li>近 90 天报修 <b>2 次</b>（扣 30 分）</li>
+    <li>同部位复发 <b>1 次</b>（扣 20 分）</li>
+        <li>近 30 天使用 <b>86 次</b>，偏高（扣 12 分）</li>
+  </ul>
+</div>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+</body></html>
