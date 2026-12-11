@@ -27,7 +27,11 @@
     "admin-inspection.html": "inspection",
     "admin-inspection-detail.html": "inspection",
     "admin-inspection-aero.html": "inspection",
-    "admin-inspection-create.html": "inspection"
+    "admin-inspection-create.html": "inspection",
+    "admin-members.html": "members",
+    "admin-member-detail.html": "members",
+    "admin-member-feedback.html": "feedback",
+    "admin-reservation-detail.html": "reservations",
   };
   var active = ACTIVE[file] || "";
 
@@ -41,10 +45,10 @@
     { key: "inspection", label: "巡检任务", sym: "☑", href: "admin-inspection.html", roles: "ot" },
     { key: "qr", label: "器材二维码", sym: "▦", roles: "o" },
     { key: "messages", label: "站内消息", sym: "✉", roles: "ot" },
-    { key: "members", label: "会员管理", sym: "♙", roles: "o" },
+    { key: "members", label: "会员管理", sym: "♙", href: "admin-members.html", roles: "o" },
     { key: "audit", label: "操作记录", sym: "▥", roles: "ot" },
     { key: "profile", label: "个人设置", sym: "◎", roles: "ot" },
-    { key: "feedback", label: "会员意见反馈", sym: "✉", roles: "o" }
+    { key: "feedback", label: "会员意见反馈", sym: "✉", href: "admin-member-feedback.html", roles: "o" }
   ];
 
   function withRole(href) {
@@ -122,6 +126,7 @@
     if (file === "admin-care-dynamic.html") {
       var tab = document.querySelector('.category-row a.tab[href^="admin-warranty.html"]');
       if (tab) tab.textContent = "保修台账（只读）";
+      buttonsByText(["分配账号负责人"]).forEach(function (b) { b.remove(); });
     }
     if (file === "admin-warranty.html") {
       var ban = document.getElementById("tech-banner");
@@ -180,10 +185,25 @@
     }
   }
 
+  function denyTechBusiness() {
+    var denied = {
+      "admin-members.html": "会员管理",
+      "admin-member-detail.html": "会员管理",
+      "admin-member-feedback.html": "会员意见反馈",
+      "admin-reservations.html": "预约管理",
+      "admin-reservation-detail.html": "预约管理"
+    }[file];
+    if (!tech || !denied) return;
+    var main = document.querySelector("main.main");
+    if (!main) return;
+    main.innerHTML = '<div class="notice">维修人员没有「' + denied + '」权限，不能查看或处理这里的内容。</div><div class="footer-nav"><a href="admin-overview-risk.html?role=tech">返回场馆概览</a></div>';
+  }
+
   function run() {
     buildNav();
     setActor();
     if (tech) adjustTech(); else adjustOps();
+    denyTechBusiness();
     rewriteLinks();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
