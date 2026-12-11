@@ -126,7 +126,12 @@ var EQ = {
     slots60:[{t:"18:00–19:00",ok:0},{t:"18:30–19:30",ok:1},{t:"19:00–20:00",ok:1},{t:"19:30–20:30",ok:1}]}
 };
 var key = new URLSearchParams(location.search).get("eq") || "C3";
-if (!EQ[key]) key = "C3";
+var eqMissing = !EQ[key];
+if (eqMissing) {
+  document.querySelector("main.main").innerHTML = '<a class="back" href="member-catalog.html">← 返回器材列表</a><div class="notice">找不到该器材' + (key ? '（' + String(key).replace(/[^0-9A-Za-z]/g, '') + '）' : '') + '。</div>';
+  document.title = "器材不存在";
+  key = "C3";
+}
 var cur = EQ[key];
 var selectedSlot = null;
 function renderHead(){
@@ -187,6 +192,7 @@ function renderSlots(){
     : "候补人数：满员档当前约 2 人；加入后靠前排序视空档释放而定。";
   applyLimit();
 }
+if (!eqMissing) {
 document.getElementById("btn-slots").addEventListener("click", renderSlots);
 document.getElementById("dur").addEventListener("change", renderSlots);
 document.getElementById("book").addEventListener("click", function(){
@@ -207,6 +213,7 @@ document.getElementById("btn-fav").addEventListener("click", function(){
   if (cur.fav) { fav.textContent = "★ 已收藏"; fav.classList.add("fav-on"); showToast("已收藏"); }
   else { fav.textContent = "☆ 收藏器材"; fav.classList.remove("fav-on"); showToast("已取消收藏"); }
 });
+}
 // 预约受限状态：默认按当前会员（未受限）；受限会员进入时为 ?limit=1，预约与候补均不可用。
 var limited = new URLSearchParams(location.search).get("limit") === "1";
 function applyLimit(){
@@ -225,8 +232,10 @@ function applyLimit(){
   document.getElementById("sum").textContent = "预约受限期间不能预约或加入候补";
   document.getElementById("wl-hint").textContent = "预约受限期间，可预约时段与候补均不可用。";
 }
+if (!eqMissing) {
 renderHead();
 renderSlots();
 applyLimit();
+}
 </script>
 </body></html>
