@@ -11,12 +11,11 @@
   <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>跃动空间</strong><small>FITSPACE / MEMBER</small></span></a>
   <div class="nav-label">我的训练空间</div>
   <nav>
-    <a class="nav-link" href="member-home-recommend.html"><span class="symbol">⌂</span>首页</a>
-    <a class="nav-link active" href="member-catalog.html"><span class="symbol">◇</span>器材预约</a>
-    <a class="nav-link" href="member-rate.html"><span class="symbol">▤</span>我的预约</a>
-    <span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">⚒</span>我的报修</span>
-    <span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">◎</span>个人中心</span>
-  </nav>
+  <a class="nav-link" href="member-home-recommend.html"><span class="symbol">⌂</span>首页</a>
+  <a class="nav-link active" href="member-catalog.html"><span class="symbol">◇</span>器材预约</a>
+  <a class="nav-link" href="member-rate.html"><span class="symbol">▤</span>我的预约</a>
+  <span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">⚒</span>我的报修</span>
+  <span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人中心</span></nav>
   <div class="sidebar-note"><strong>会员原型</strong><p>导航与流程对齐现有会员前台五导航。</p></div>
 </aside>
 <div class="workspace">
@@ -24,6 +23,7 @@
   <div><h1>器材预约</h1><div class="subtitle">会员前台 · 功能优化原型</div></div>
   <div class="topbar-right">
     <span class="date-chip">演示会员 李乐</span>
+    <a class="icon-button bell" href="member-messages.html" aria-label="打开消息中心">✉<small class="unread-dot">2</small></a>
     <div class="actor"><span class="avatar">乐</span><div><strong>李乐</strong><small>202500788</small></div></div>
   </div>
 </header>
@@ -34,53 +34,183 @@
   <span class="step on"><span class="n">2</span>选日期与时段</span>
   <span class="step"><span class="n">3</span>确认预约 / 候补</span>
 </div>
-<div class="page-intro"><div><div class="eyebrow">EQUIPMENT / EQ-BIKE-03</div><h2>动感单车 C3</h2><p>有氧训练 / 有氧区 C03 · 先选日期与时段，满员可加入候补。</p></div>
+<div id="limit" class="limit-banner" hidden>
+  <strong>预约受限（示意）</strong>
+  近 30 天未到场已达 3 次，暂时不能新建预约。可在「我的预约 · 取消/未到场」查看记录，或联系场馆解锁。
+</div>
+<div class="page-intro"><div><div class="eyebrow" id="eq-eye">EQUIPMENT</div><h2 id="eq-name">动感单车 C3</h2><p id="eq-desc">有氧训练 / 有氧区 C03 · 先选日期与时段，满员可加入候补。</p></div>
 <span class="intro-tag">已从器材列表进入 · 原型演示数据</span></div>
-<div class="notice">未到场累计达阈值（建议 3 次/30 天）将限制新预约若干天。方案不占位；提交时服务端再次核对空闲。</div>
+<div class="notice">未到场累计达阈值（建议 3 次/30 天）将限制新预约若干天。方案不占位；提交时服务端再次核对空闲。
+  <button class="text-link" type="button" id="btn-limit" style="margin-left:8px">查看「已限制」示意</button>
+</div>
 <div class="two-col">
   <section class="panel">
-    <div class="section-row"><h3>器材资料</h3><span class="badge ok">正常</span></div>
-    <div class="equip-art" style="height:140px;border-radius:12px;background:#edf2e9;display:grid;place-items:center;font-size:56px;margin-bottom:12px">🚴</div>
+    <div class="section-row"><h3>器材资料</h3><span class="badge ok" id="eq-status">正常</span></div>
+    <div class="equip-art" id="eq-art" style="height:140px;border-radius:12px;background:#edf2e9;display:grid;place-items:center;font-size:56px;margin-bottom:12px">🚴</div>
     <dl class="small" style="display:grid;grid-template-columns:90px 1fr;gap:8px">
-      <dt class="muted">所在位置</dt><dd>有氧区 C03</dd>
+      <dt class="muted">所在位置</dt><dd id="eq-loc">有氧区 C03</dd>
       <dt class="muted">品牌 / 型号</dt><dd>场馆通用器材</dd>
-      <dt class="muted">训练目标</dt><dd>有氧耐力</dd>
+      <dt class="muted">训练目标</dt><dd id="eq-goal">有氧耐力</dd>
     </dl>
-    <details class="usage" style="margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px" open><summary style="cursor:pointer;font-weight:600">使用步骤</summary><p class="muted" style="margin-top:6px">调整座椅高度 → 踩稳脚踏 → 按屏幕提示开始。</p></details>
-    <div class="actions" style="margin-top:12px"><button class="text-link" type="button">☆ 收藏器材</button><a class="text-link" href="member-home-recommend.html">发现异常？提交报修 →</a></div>
+    <details class="usage" style="margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px" open>
+      <summary style="cursor:pointer;font-weight:600">使用步骤</summary>
+      <p class="muted" style="margin-top:6px" id="eq-usage">调整座椅高度 → 踩稳脚踏 → 按屏幕提示开始。</p>
+    </details>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn outline small" type="button" id="btn-fav">☆ 收藏器材</button>
+      <a class="text-link" id="btn-report" href="member-report.html">发现异常？提交报修 →</a>
+    </div>
   </section>
   <section class="panel">
     <h3>安排你的使用时间</h3>
     <form class="filter-bar" style="margin-top:12px" onsubmit="return false">
       <div class="field"><label for="booking-date">预约日期</label><input id="booking-date" type="date" value="2026-12-11"></div>
-      <div class="field"><label>使用时长</label><select><option selected>30分钟</option><option>60分钟</option></select></div>
-      <button class="btn outline" type="button">查看时段</button>
+      <div class="field"><label>使用时长</label><select id="dur"><option value="30" selected>30分钟</option><option value="60">60分钟</option></select></div>
+      <button class="btn outline" type="button" id="btn-slots">查看时段</button>
     </form>
     <table class="table">
       <thead><tr><th>时段</th><th>状态</th><th>操作</th></tr></thead>
-      <tbody>
-        <tr><td>18:00–18:30</td><td><span class="badge ok">可预约</span></td><td><button class="btn small" type="button" onclick="document.getElementById('sum').textContent='已选：2026-12-11 18:00–18:30 · 动感单车 C3';document.getElementById('book').disabled=false;document.getElementById('wl').hidden=true">选择</button></td></tr>
-        <tr><td>18:30–19:00</td><td><span class="badge">已满</span></td><td><button class="btn small amber" type="button" onclick="document.getElementById('wl').hidden=false;document.getElementById('book').disabled=true;document.getElementById('sum').textContent='该时段已满，可加入候补'">加入候补</button></td></tr>
-        <tr><td>19:00–19:30</td><td><span class="badge">已满</span></td><td><button class="btn small amber" type="button" onclick="document.getElementById('wl').hidden=false;document.getElementById('book').disabled=true;document.getElementById('sum').textContent='该时段已满，可加入候补'">加入候补</button></td></tr>
-        <tr><td>19:30–20:00</td><td><span class="badge ok">可预约</span></td><td><button class="btn small" type="button" onclick="document.getElementById('sum').textContent='已选：2026-12-11 19:30–20:00 · 动感单车 C3';document.getElementById('book').disabled=false;document.getElementById('wl').hidden=true">选择</button></td></tr>
-      </tbody>
+      <tbody id="slot-body"></tbody>
     </table>
-    <p class="tiny muted" style="margin-top:10px">候补人数：19:00 档当前 2 人；加入后为第 3 位。</p>
+    <p class="tiny muted" style="margin-top:10px" id="wl-hint">候补人数：满员档可加入候补。</p>
     <div id="sum" class="booking-summary">请选择一个可用时段</div>
-    <div class="actions"><button id="book" class="btn" type="button" disabled>确认预约 →</button><a class="btn outline" href="member-catalog.html">换一台器材</a></div>
+    <div id="ok-flash" class="flash-ok">预约成功。可在「我的预约」查看与办理。</div>
+    <div class="actions">
+      <button id="book" class="btn" type="button" disabled>确认预约 →</button>
+      <a class="btn outline" href="member-catalog.html">换一台器材</a>
+      <a class="btn outline" href="member-rate.html" id="goto-res" hidden>去我的预约 →</a>
+    </div>
     <div id="wl" class="panel" style="margin-top:14px;background:#fffaf0;border-style:dashed" hidden>
       <h3>候补确认（演示）</h3>
       <dl class="small" style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-top:10px">
-        <dt class="muted">器材</dt><dd>动感单车 C3</dd>
-        <dt class="muted">候补时段</dt><dd>19:00–19:30（30 分钟）</dd>
+        <dt class="muted">器材</dt><dd id="wl-eq">动感单车 C3</dd>
+        <dt class="muted">候补时段</dt><dd id="wl-slot">19:00–19:30（30 分钟）</dd>
         <dt class="muted">有效期</dt><dd>开场前 20 分钟仍无人取消则自动失效</dd>
         <dt class="muted">通知</dt><dd>站内消息；需在时限内确认占档</dd>
       </dl>
-      <div class="actions" style="margin-top:12px"><button class="btn" type="button">确认加入候补</button></div>
+      <div id="wl-ok" class="flash-ok">已加入候补。空档释放时将通过站内消息通知你。</div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn" type="button" id="btn-wl">确认加入候补</button>
+        <a class="text-link" href="member-messages.html">查看消息中心 →</a>
+      </div>
       <div class="notice green" style="margin-top:12px;margin-bottom:0">取消释放时按候补顺序通知；超时未确认则顺延。不静默改约他人时段。</div>
     </div>
   </section>
 </div>
 <div class="footer-nav"><a href="index.html">← 返回原型目录</a><a href="member-catalog.html">器材列表</a><a href="member-home-recommend.html">首页</a></div>
 </main></div>
+
+<nav class="mobile-nav" aria-label="手机主导航">
+  <a class="" href="member-home-recommend.html"><span>⌂</span><span>首页</span></a>
+  <a class="active" href="member-catalog.html"><span>◇</span><span>器材预约</span></a>
+  <a class="" href="member-rate.html"><span>▤</span><span>我的预约</span></a>
+  <a href="member-report.html"><span>⚒</span><span>我的报修</span></a>
+  <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;gap:3px;color:#97a18c;min-height:48px;opacity:.55"><span>◎</span><span>个人中心</span></span>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2200);}
+var EQ = {
+  C3: {name:"动感单车 C3", code:"EQ-BIKE-03", loc:"有氧区 C03", cat:"有氧训练", art:"🚴", goal:"有氧耐力", usage:"调整座椅高度 → 踩稳脚踏 → 按屏幕提示开始。", fav:false,
+    slots30:[{t:"18:00–18:30",ok:1},{t:"18:30–19:00",ok:0},{t:"19:00–19:30",ok:0},{t:"19:30–20:00",ok:1}],
+    slots60:[{t:"18:00–19:00",ok:0},{t:"18:30–19:30",ok:0},{t:"19:00–20:00",ok:0},{t:"19:30–20:30",ok:1}]},
+  A1: {name:"商用跑步机 A1", code:"EQ-RUN-01", loc:"有氧区 A01", cat:"有氧训练", art:"🏃", goal:"有氧耐力", usage:"急停夹好 → 慢速起步 → 结束减速停稳。", fav:true,
+    slots30:[{t:"18:00–18:30",ok:1},{t:"18:30–19:00",ok:1},{t:"19:00–19:30",ok:1},{t:"19:30–20:00",ok:0}],
+    slots60:[{t:"18:00–19:00",ok:1},{t:"18:30–19:30",ok:1},{t:"19:00–20:00",ok:0},{t:"19:30–20:30",ok:1}]},
+  B1: {name:"史密斯架 B1", code:"EQ-SMITH-01", loc:"力量区 B01", cat:"力量训练", art:"🏋️", goal:"力量训练", usage:"确认安全销 → 调整杠铃高度 → 有保护再开始。", fav:false,
+    slots30:[{t:"09:00–09:30",ok:1},{t:"09:30–10:00",ok:1},{t:"10:00–10:30",ok:0},{t:"10:30–11:00",ok:1}],
+    slots60:[{t:"09:00–10:00",ok:1},{t:"09:30–10:30",ok:0},{t:"10:00–11:00",ok:0},{t:"10:30–11:30",ok:1}]},
+  A3: {name:"跑步机 A3", code:"EQ-RUN-03", loc:"有氧区 A03", cat:"有氧训练", art:"🏃", goal:"有氧耐力", usage:"急停夹好 → 慢速起步 → 结束减速停稳。", fav:false,
+    slots30:[{t:"17:00–17:30",ok:1},{t:"17:30–18:00",ok:1},{t:"18:00–18:30",ok:1},{t:"18:30–19:00",ok:1}],
+    slots60:[{t:"17:00–18:00",ok:1},{t:"17:30–18:30",ok:1},{t:"18:00–19:00",ok:1},{t:"18:30–19:30",ok:1}]},
+  D1: {name:"划船机 D1", code:"EQ-ROW-01", loc:"有氧区 D01", cat:"有氧训练", art:"🚣", goal:"有氧耐力", usage:"调好脚托 → 保持背部中立 → 匀速拉桨。", fav:false,
+    slots30:[{t:"18:00–18:30",ok:0},{t:"18:30–19:00",ok:1},{t:"19:00–19:30",ok:1},{t:"19:30–20:00",ok:1}],
+    slots60:[{t:"18:00–19:00",ok:0},{t:"18:30–19:30",ok:1},{t:"19:00–20:00",ok:1},{t:"19:30–20:30",ok:1}]}
+};
+var key = new URLSearchParams(location.search).get("eq") || "C3";
+if (!EQ[key]) key = "C3";
+var cur = EQ[key];
+var selectedSlot = null;
+function renderHead(){
+  document.getElementById("eq-eye").textContent = "EQUIPMENT / " + cur.code;
+  document.getElementById("eq-name").textContent = cur.name;
+  document.getElementById("eq-desc").textContent = cur.cat + " / " + cur.loc + " · 先选日期与时段，满员可加入候补。";
+  document.getElementById("eq-loc").textContent = cur.loc;
+  document.getElementById("eq-goal").textContent = cur.goal;
+  document.getElementById("eq-usage").textContent = cur.usage;
+  document.getElementById("eq-art").textContent = cur.art;
+  document.getElementById("wl-eq").textContent = cur.name;
+  document.getElementById("btn-report").href = "member-report.html?eq=" + key;
+  var fav = document.getElementById("btn-fav");
+  if (cur.fav) { fav.textContent = "★ 已收藏"; fav.classList.add("fav-on"); }
+}
+function renderSlots(){
+  var dur = document.getElementById("dur").value;
+  var list = dur === "60" ? cur.slots60 : cur.slots30;
+  var date = document.getElementById("booking-date").value;
+  var tb = document.getElementById("slot-body");
+  tb.innerHTML = "";
+  selectedSlot = null;
+  document.getElementById("book").disabled = true;
+  document.getElementById("wl").hidden = true;
+  document.getElementById("sum").textContent = "请选择一个可用时段";
+  list.forEach(function(s){
+    var tr = document.createElement("tr");
+    var st = s.ok ? '<span class="badge ok">可预约</span>' : '<span class="badge">已满</span>';
+    var btn = s.ok
+      ? '<button class="btn small" type="button" data-pick="'+s.t+'">选择</button>'
+      : '<button class="btn small amber" type="button" data-wl="'+s.t+'">加入候补</button>';
+    tr.innerHTML = "<td>"+s.t+"</td><td>"+st+"</td><td>"+btn+"</td>";
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click", function(){
+      selectedSlot = b.getAttribute("data-pick");
+      document.getElementById("sum").textContent = "已选：" + date + " " + selectedSlot + " · " + cur.name;
+      document.getElementById("book").disabled = false;
+      document.getElementById("wl").hidden = true;
+      document.getElementById("ok-flash").classList.remove("show");
+    });
+  });
+  tb.querySelectorAll("[data-wl]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-wl");
+      document.getElementById("wl").hidden = false;
+      document.getElementById("book").disabled = true;
+      document.getElementById("sum").textContent = "该时段已满，可加入候补";
+      document.getElementById("wl-slot").textContent = t + "（" + dur + " 分钟）";
+      document.getElementById("wl-ok").classList.remove("show");
+    });
+  });
+  document.getElementById("wl-hint").textContent = dur === "60"
+    ? "60 分钟档由相邻 30 分钟合并展示；满员可候补。"
+    : "候补人数：满员档当前约 2 人；加入后靠前排序视空档释放而定。";
+  showToast("已刷新 " + dur + " 分钟时段");
+}
+document.getElementById("btn-slots").addEventListener("click", renderSlots);
+document.getElementById("dur").addEventListener("change", renderSlots);
+document.getElementById("book").addEventListener("click", function(){
+  if (!selectedSlot) return;
+  document.getElementById("ok-flash").classList.add("show");
+  document.getElementById("ok-flash").textContent = "预约成功：" + cur.name + " · " + selectedSlot + "。可在「我的预约」查看与办理。";
+  document.getElementById("goto-res").hidden = false;
+  showToast("预约已确认（演示）");
+});
+document.getElementById("btn-wl").addEventListener("click", function(){
+  document.getElementById("wl-ok").classList.add("show");
+  showToast("已加入候补（演示）");
+});
+document.getElementById("btn-fav").addEventListener("click", function(){
+  cur.fav = !cur.fav;
+  var fav = document.getElementById("btn-fav");
+  if (cur.fav) { fav.textContent = "★ 已收藏"; fav.classList.add("fav-on"); showToast("已收藏"); }
+  else { fav.textContent = "☆ 收藏器材"; fav.classList.remove("fav-on"); showToast("已取消收藏"); }
+});
+document.getElementById("btn-limit").addEventListener("click", function(){
+  var el = document.getElementById("limit");
+  el.hidden = !el.hidden;
+});
+renderHead();
+renderSlots();
+</script>
 </body></html>
