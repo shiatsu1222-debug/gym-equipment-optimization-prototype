@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会员资料与业务 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-equipment.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-reservations.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<a class="nav-link active" href="admin-members.html"><span class="symbol">♙</span>会员管理</a>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<a class="nav-link" href="admin-member-feedback.html"><span class="symbol">✉</span>会员意见反馈</a>
+</nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>会员资料与业务</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 21:56 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+<a class="back" href="admin-members.html">← 返回会员管理</a>
+<div class="page-intro"><div><div class="eyebrow" id="eyebrow">MEMBER / 202500788</div><h2 id="mname">李乐</h2></div><span class="status" id="mstate">启用</span></div>
+<div class="two-col">
+  <section class="panel">
+    <h3>会员资料与状态</h3>
+    <form class="stack-form" onsubmit="showToast('已保存会员资料（演示）');return false">
+      <div class="field"><label for="member-name">会员姓名</label><input id="member-name" maxlength="40" value="李乐" required></div>
+      <div class="field"><label for="member-phone">手机（选填）</label><input id="member-phone" type="tel" maxlength="11" value=""></div>
+      <label class="check-control"><input type="checkbox" id="member-enabled" checked>允许登录前台</label>
+      <p class="form-note">停用前须先处理未结束预约；停用或重新启用都不会复活旧会话。姓名及手机修改会同步到会员资料。</p>
+      <button class="btn" type="submit">保存会员资料</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h3>重置会员密码</h3>
+    <p class="small muted">用于忘记密码后的场馆协助。重置后会员的所有旧会话失效；密码不回显。</p>
+    <form class="stack-form" onsubmit="showToast('已重置密码并撤销旧会话（演示）');return false">
+      <div class="field"><label for="member-reset-password">新的登录密码</label><input id="member-reset-password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></div>
+      <p class="form-note">8至64位，至少包含字母和数字。</p>
+      <button class="btn outline" type="submit">确认重置并撤销旧会话</button>
+    </form>
+  </section>
+</div>
+<section class="panel section-gap" style="margin-top:16px" id="member-reservations">
+  <h3>该会员的预约与使用</h3>
+  <a class="task-row" href="admin-reservation-detail.html?id=42"><div><strong>R42 / 史密斯架 B1</strong><small>明天 10:00–10:30 · 待签到</small></div><span class="badge">已预约</span></a>
+  <a class="task-row" href="admin-reservation-detail.html?id=41"><div><strong>R41 / 跑步机 A2</strong><small>今日 17:00–17:30 · 本人结束 · 28 分钟</small></div><span class="badge ok">已完成</span></a>
+</section>
+<section class="panel section-gap" style="margin-top:16px" id="member-issues">
+  <h3>该会员的报修</h3>
+  <a class="task-row" href="admin-issue-a2.html"><div><strong>WX18 / 跑步机 A2</strong><small>跑带异响（复发）</small></div><span class="badge warn">维修中</span></a>
+  <a class="task-row" href="admin-issue-wx16.html"><div><strong>WX16 / 跑步机 A2</strong><small>跑带异响（已完成）</small></div><span class="badge ok">已完成</span></a>
+</section>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script src="assets/role.js"></script>
+<script>
+function showToast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}
+(function(){
+  var id=new URLSearchParams(location.search).get('id')||'202500788';
+  var map={
+    '202500788':{name:'李乐',phone:'',enabled:true},
+    '202509867':{name:'王同学',phone:'',enabled:true},
+    '202612111':{name:'验收会员',phone:'',enabled:false}
+  };
+  var m=map[id]||map['202500788'];
+  document.getElementById('eyebrow').textContent='MEMBER / '+id;
+  document.getElementById('mname').textContent=m.name;
+  document.getElementById('member-name').value=m.name;
+  document.getElementById('member-phone').value=m.phone;
+  document.getElementById('member-enabled').checked=m.enabled;
+  var st=document.getElementById('mstate');
+  st.textContent=m.enabled?'启用':'停用';
+  if(!m.enabled){st.style.background='#f3e8e8';st.style.color='#8a3b3b'}
+  var records={
+    '202500788':{
+      reservations:'<a class="task-row" href="admin-reservation-detail.html?id=42"><div><strong>R42 / 史密斯架 B1</strong><small>明天 10:00–10:30 · 待签到</small></div><span class="badge">已预约</span></a><a class="task-row" href="admin-reservation-detail.html?id=41"><div><strong>R41 / 跑步机 A2</strong><small>今日 17:00–17:30 · 本人结束 · 28 分钟</small></div><span class="badge ok">已完成</span></a>',
+      issues:'<a class="task-row" href="admin-issue-a2.html"><div><strong>WX18 / 跑步机 A2</strong><small>跑带异响（复发）</small></div><span class="badge warn">维修中</span></a><a class="task-row" href="admin-issue-wx16.html"><div><strong>WX16 / 跑步机 A2</strong><small>跑带异响（已完成）</small></div><span class="badge ok">已完成</span></a>'
+    },
+    '202509867':{
+      reservations:'<a class="task-row" href="admin-reservation-detail.html?id=38"><div><strong>R38 / 跑步机 A1</strong><small>今日 15:00–15:30 · 未到场释放</small></div><span class="badge urgent">未到场</span></a>',
+      issues:'<p class="empty">暂无报修。</p>'
+    },
+    '202612111':{
+      reservations:'<p class="empty">暂无预约。</p>',
+      issues:'<p class="empty">暂无报修。</p>'
+    }
+  };
+  var rec=records[id]||records['202500788'];
+  var rs=document.getElementById('member-reservations');
+  var is=document.getElementById('member-issues');
+  rs.querySelectorAll('.task-row, .empty').forEach(function(n){n.remove();});
+  is.querySelectorAll('.task-row, .empty').forEach(function(n){n.remove();});
+  rs.insertAdjacentHTML('beforeend', rec.reservations);
+  is.insertAdjacentHTML('beforeend', rec.issues);
+})();
+</script>
+</body></html>
