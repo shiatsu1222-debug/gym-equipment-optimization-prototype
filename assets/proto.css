@@ -187,3 +187,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .status{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#e8f1ea;color:#1f6b3a;font-size:12px;font-weight:600}
 
 [hidden]{display:none!important}
+
+/* continue-fix: 窄屏布局（不改桌面） */
+@media(max-width:700px){
+  .main{padding-left:16px;padding-right:16px}
+  .page-intro{flex-wrap:wrap;align-items:flex-start}
+  .page-intro>div{flex:1 1 100%;min-width:0}
+  .page-intro h2{word-break:keep-all;overflow-wrap:anywhere}
+  .page-intro p,.notice,.limit-banner,dd,.task-row small{word-break:keep-all;overflow-wrap:anywhere}
+  .panel{padding:16px}
+  #w-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #w-table th,#w-table td{white-space:nowrap}
+  #h-table td:first-child,#h-table th:first-child{white-space:nowrap}
+  #h-table td:nth-child(2){word-break:keep-all;overflow-wrap:anywhere}
+  .topbar{padding:0 16px;height:auto;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .date-chip{display:none}
+}
