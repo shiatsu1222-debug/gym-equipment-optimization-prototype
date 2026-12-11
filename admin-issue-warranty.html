@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单详情 · 保修判断 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav><a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link active" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-warranty.html"><span class="symbol">▣</span>保修台账</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养计划</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<a class="nav-link" href="admin-stats.html"><span class="symbol">▥</span>数据统计</a></nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>工单详情 · 保修判断</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+<div class="page-intro"><div><div class="eyebrow">ISSUE · WARRANTY CHECK</div><h2>WX21 · 椭圆机 E2 显示屏闪烁</h2><p>受理派单时自动读取保修台账，在保则提示联系厂家并支持登记送修。</p></div>
+<span class="intro-tag">原型演示数据 · 状态：待处理</span></div>
+<div class="notice green"><b>保修自动判断：</b>该器材保修截止 2027-04-18，当前 <b>在保</b>。建议优先联系厂家；若自行处理请在记录中说明原因。</div>
+<div class="two-col">
+  <section class="panel">
+    <h3>故障资料</h3>
+    <dl class="small" style="margin-top:12px;display:grid;grid-template-columns:90px 1fr;gap:8px">
+      <dt class="muted">器材</dt><dd>椭圆机 E2 / EQ-ELL-02</dd>
+      <dt class="muted">报修会员</dt><dd>李乐（202500788）</dd>
+      <dt class="muted">提交时间</dt><dd>2026-12-11 18:42</dd>
+      <dt class="muted">描述</dt><dd>开机后显示屏间歇闪烁，触控偶发失灵，约持续 2 分钟后恢复。</dd>
+      <dt class="muted">照片</dt><dd>已上传 1 张（归属保护）</dd>
+    </dl>
+    <div class="section-row" style="margin-top:18px"><h3>保修信息</h3><a class="text-link" href="admin-warranty.html">打开台账 →</a></div>
+    <div class="task-row"><div><strong>在保 · 剩余 128 天</strong><small>力健中国 · 客服 400-*** · 维保联系人已授权可见</small></div><span class="badge ok">在保</span></div>
+  </section>
+  <section class="panel">
+    <h3>受理动作（演示）</h3>
+    <div class="field" style="margin-bottom:12px"><label>处理路径</label>
+      <select><option selected>厂家保修送修</option><option>场馆自行维修（说明原因）</option><option>资料不足，请会员补充</option><option>驳回并说明</option></select>
+    </div>
+    <div class="field" style="margin-bottom:12px"><label>厂家 / 受理号</label><input value="力健中国 / 待回填"></div>
+    <div class="field" style="margin-bottom:12px"><label>快递单号（可选）</label><input placeholder="送修时填写"></div>
+    <div class="field" style="margin-bottom:12px"><label>预计返修日期</label><input type="date" value="2026-12-15"></div>
+    <div class="field" style="margin-bottom:12px"><label>派单负责人（场馆跟进）</label>
+      <select><option>3001 维修演示</option><option>2001 场馆管理员</option></select>
+    </div>
+    <div class="actions"><button class="btn">受理并登记送修</button><button class="btn outline">仅派场馆维修</button></div>
+    <p class="tiny muted" style="margin-top:12px">送修期间器材状态按现有规则转为维修中，并取消受影响未结束预约。</p>
+  </section>
+</div>
+<section class="panel" style="margin-top:18px">
+  <h3>返修结果登记（完成后）</h3>
+  <div class="filter-bar">
+    <div class="field"><label>实际返修日</label><input type="date"></div>
+    <div class="field grow"><label>厂家处理结果</label><input placeholder="更换显示模组 / 检测正常 等"></div>
+    <div class="field"><label>是否收费</label><select><option>保修免责</option><option>部分收费</option><option>自费</option></select></div>
+  </div>
+  <div class="field"><label>场馆验收说明</label><textarea placeholder="试运行结果、是否恢复预约…"></textarea></div>
+  <div class="actions" style="margin-top:12px"><button class="btn small">保存返修结果</button><a class="text-link" href="admin-warranty.html">返回保修台账</a></div>
+</section>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+</body></html>
