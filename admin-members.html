@@ -41,7 +41,7 @@
 <form class="panel filter-bar" onsubmit="return false">
   <div class="field grow"><label for="member-keyword">账号 / 姓名 / 手机</label><input id="member-keyword" maxlength="100" placeholder="试试 202500788 或 李乐"></div>
   <div class="field"><label for="member-state">账号状态</label><select id="member-state"><option value="">全部</option><option value="enabled">启用</option><option value="disabled">停用</option></select></div>
-  <button class="btn" type="button" onclick="showToast('已按条件查询')">查询</button>
+  <button class="btn" type="button" id="member-search">查询</button>
   <a href="admin-members.html" class="text-link">重置</a>
 </form>
 <section class="panel table-panel">
@@ -78,5 +78,31 @@ var dlg=document.getElementById('member-create-dialog');
 document.getElementById('open-create').onclick=function(){dlg.showModal()};
 document.getElementById('close-create').onclick=function(){dlg.close()};
 document.getElementById('close-create-2').onclick=function(){dlg.close()};
+</script>
+<script>
+(function(){
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.table-panel tbody tr'));
+  var head = document.querySelector('.table-panel .section-row h3');
+  function stateOf(tr){ return tr.children[2].textContent.trim() === '停用' ? 'disabled' : 'enabled'; }
+  function apply(toast){
+    var q = (document.getElementById('member-keyword').value || '').trim().toLowerCase();
+    var st = document.getElementById('member-state').value;
+    var n = 0;
+    rows.forEach(function(tr){
+      var ok = (!q || tr.textContent.toLowerCase().indexOf(q) >= 0) && (!st || stateOf(tr) === st);
+      tr.hidden = !ok;
+      if (ok) n++;
+    });
+    var tb = document.querySelector('.table-panel tbody');
+    var empty = document.getElementById('member-empty');
+    if (!empty) { empty = document.createElement('tr'); empty.id = 'member-empty'; empty.innerHTML = '<td colspan="4" class="empty">没有符合条件的会员。</td>'; tb.appendChild(empty); }
+    empty.hidden = n > 0;
+    head.textContent = '查询到 ' + n + ' 位会员';
+    if (toast) showToast('查询结果：' + n + ' 位会员');
+  }
+  document.getElementById('member-search').addEventListener('click', function(){ apply(true); });
+  document.getElementById('member-keyword').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); apply(true); } });
+  document.getElementById('member-state').addEventListener('change', function(){ apply(false); });
+})();
 </script>
 </body></html>
