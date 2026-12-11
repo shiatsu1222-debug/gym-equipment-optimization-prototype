@@ -113,7 +113,11 @@ var DATA = {
   }
 };
 var eq = new URLSearchParams(location.search).get("eq") || "A2";
-var d = DATA[eq] || DATA.A2;
+var d = DATA[eq];
+if (!d) {
+  document.querySelector("main.main").innerHTML = '<a class="back" href="admin-equipment.html">← 返回器材管理</a><div class="notice">找不到该器材的健康度记录' + (eq ? '（' + String(eq).replace(/[^0-9A-Za-z]/g, '') + '）' : '') + '。</div>';
+  document.title = "器材不存在";
+} else {
 document.getElementById("h-title").textContent = d.name + " · 健康度详情";
 document.getElementById("h-tag").textContent = d.code;
 document.getElementById("h-score").textContent = d.score;
@@ -129,6 +133,7 @@ d.rows.forEach(function(r){
 var ul = document.getElementById("h-actions");
 d.actions.forEach(function(a){ var li=document.createElement("li"); li.innerHTML=a; ul.appendChild(li); });
 document.getElementById("h-related").innerHTML = d.related;
+}
 </script>
 <script src="assets/role.js"></script>
 </body></html>
