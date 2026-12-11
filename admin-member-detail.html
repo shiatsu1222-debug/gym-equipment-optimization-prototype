@@ -81,7 +81,13 @@ function showToast(t){var el=document.getElementById('toast');el.textContent=t;e
     '202509867':{name:'王同学',phone:'',enabled:true},
     '202612111':{name:'验收会员',phone:'',enabled:false}
   };
-  var m=map[id]||map['202500788'];
+  if(!map[id]){
+    var mn=document.querySelector('main.main');
+    mn.innerHTML='<a class="back" href="admin-members.html">← 返回会员管理</a><div class="notice">找不到该会员'+(id?'（编号 '+String(id).replace(/[^0-9A-Za-z]/g,'')+'）':'')+'。</div>';
+    document.title='会员不存在';
+    return;
+  }
+  var m=map[id];
   document.getElementById('eyebrow').textContent='MEMBER / '+id;
   document.getElementById('mname').textContent=m.name;
   document.getElementById('member-name').value=m.name;
@@ -104,7 +110,7 @@ function showToast(t){var el=document.getElementById('toast');el.textContent=t;e
       issues:'<p class="empty">暂无报修。</p>'
     }
   };
-  var rec=records[id]||records['202500788'];
+  var rec=records[id];
   var rs=document.getElementById('member-reservations');
   var is=document.getElementById('member-issues');
   rs.querySelectorAll('.task-row, .empty').forEach(function(n){n.remove();});
