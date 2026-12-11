@@ -16,6 +16,7 @@
     "admin-reservations.html": "reservations",
     "admin-issues.html": "issues",
     "admin-issue-a2.html": "issues",
+    "admin-issue-wx16.html": "issues",
     "admin-issue-accept.html": "issues",
     "admin-issue-b1.html": "issues",
     "admin-issue-warranty.html": "issues",
