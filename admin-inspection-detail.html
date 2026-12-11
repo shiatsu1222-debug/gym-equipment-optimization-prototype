@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link active" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>巡检执行</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>巡检执行</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -38,7 +38,7 @@
 
 <a class="back" href="admin-inspection.html">← 返回巡检列表</a>
 <div class="page-intro"><div><div class="eyebrow">INSPECTION EXECUTION</div><h2>IP-231 · 力量区晚班巡检</h2><p>逐项登记；异常项可一键生成关联报修工单，不自动关闭故障。</p></div>
-<span class="intro-tag">原型演示数据 · 史密斯架 B1</span></div>
+<span class="intro-tag">史密斯架 B1</span></div>
 <div class="notice">完成巡检 ≠ 维修验收。异常转工单后进入现有「核实→派单→维修→验收」闭环。</div>
 <div class="two-col">
   <section>
@@ -48,7 +48,7 @@
       <div class="check-actions"><button class="btn small" type="button">正常</button><button class="btn small outline" type="button">异常</button></div></div><span class="badge ok">已勾选正常</span></div>
     <div class="check-item bad"><div style="flex:1"><strong>3. 安全销与护罩</strong><p class="tiny muted">安全销回位、护罩无松动</p>
       <p class="small" style="margin-top:8px;color:var(--red)">异常备注：右侧安全销回位弹簧偏软，偶发未完全卡入。</p>
-      <div class="check-actions"><button class="btn small danger" type="button" onclick="document.getElementById('preview').hidden=false;showToast('已生成转单预览')">一键转报修工单</button><button class="btn small outline" type="button" onclick="showToast('照片已补充（演示）')">补充照片</button></div></div><span class="badge urgent">异常</span></div>
+      <div class="check-actions"><button class="btn small danger" type="button" onclick="document.getElementById('preview').hidden=false;showToast('已生成转单预览')">一键转报修工单</button><button class="btn small outline" type="button" onclick="showToast('照片已补充')">补充照片</button></div></div><span class="badge urgent">异常</span></div>
     <div class="check-item"><div style="flex:1"><strong>4. 配重滑轨润滑</strong><p class="tiny muted">滑动顺畅、无异响</p>
       <div class="check-actions"><button class="btn small outline" type="button">正常</button><button class="btn small outline" type="button">异常</button></div></div><span class="badge">待填</span></div>
   </section>
@@ -62,14 +62,14 @@
       <dt class="muted">状态</dt><dd>生成后为「待处理」，由管理员核实</dd>
     </dl>
     <div class="actions" style="margin-top:16px">
-      <button class="btn" type="button" onclick="showToast('已生成工单 WX22（演示）')">确认转工单</button>
-      <a class="btn outline" href="admin-issue-b1.html">查看工单样式</a>
+      <button class="btn" type="button" onclick="showToast('已生成工单 WX22')">确认转工单</button>
+      <a class="btn outline" href="admin-issue-b1.html">查看关联工单 WX22</a>
     </div>
     <div class="notice" style="margin-top:16px;margin-bottom:0">若风险较高，可同时申请临时停用（需管理员授权），与现有停用联动一致。</div>
   </section>
 </div>
-<div class="actions" style="margin-top:18px"><button class="btn" type="button" onclick="showToast('巡检已提交完成（演示）')">提交本项巡检完成</button><a class="text-link" href="admin-inspection.html">返回列表</a></div>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="actions" style="margin-top:18px"><button class="btn" type="button" onclick="showToast('巡检已提交完成')">提交本项巡检完成</button><a class="text-link" href="admin-inspection.html">返回列表</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
