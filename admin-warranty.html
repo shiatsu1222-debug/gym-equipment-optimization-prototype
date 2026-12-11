@@ -12,19 +12,19 @@
   <div class="nav-label">场馆管理</div>
   <nav>
 <a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
-<a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
-<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
-<a class="nav-link" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-equipment.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-reservations.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link active" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♙</span>后台账号</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">♧</span>角色与权限</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link" style="opacity:.55;cursor:default" title="现有系统菜单，本原型不涉及"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>后台账号</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♧</span>角色与权限</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
   <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
 </aside>
@@ -33,12 +33,13 @@
   <div><h1>保修台账</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
-    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+    <div class="actor" id="actor-box"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
   </div>
 </header>
 <main class="main">
+
 <div class="page-intro"><div><div class="eyebrow">WARRANTY LEDGER</div><h2>把保修从「一个日期」升级成台账</h2><p>分类查看在保、即将到期、已过保；记录厂家送修与返修结果。</p></div>
-<div class="actions"><button class="btn outline small">导出台账</button><button class="btn small">＋ 登记送修</button></div></div>
+<div class="actions"><button class="btn outline small" type="button" onclick="showToast('台账导出已开始（演示）')">导出台账</button><a class="btn small" href="admin-issue-d1.html">＋ 登记送修</a></div></div>
 <div class="stats">
   <div class="stat-card featured"><div class="stat-label">在保</div><b>14</b><small>含即将到期 3 台</small></div>
   <div class="stat-card"><div class="stat-label">即将到期（≤30天）</div><b>3</b><small>建议联系厂家确认续保</small></div>
@@ -46,41 +47,41 @@
   <div class="stat-card"><div class="stat-label">厂家处理中</div><b>1</b><small>送修未返</small></div>
 </div>
 <div class="category-row" style="display:flex;gap:8px;margin:0 0 16px"><a class="tab" href="admin-care-dynamic.html" style="text-decoration:none">保养计划与动态提醒</a><a class="tab active" href="admin-warranty.html" style="text-decoration:none">保修台账</a></div>
-<div class="notice green">现状衔接：沿用 equipment.warranty_until；新增厂家、联系人、送修记录表。未登记期限的器材不推定为已过保。</div>
+<div class="notice green">未登记保修期限的器材不推定为已过保。厂家联系人按角色脱敏展示。</div>
 <div class="filter-bar">
-  <div class="field"><label>分类</label><select><option>全部</option><option selected>即将到期</option><option>在保</option><option>已过保</option><option>厂家处理中</option></select></div>
-  <div class="field grow"><label>搜索</label><input value="划船" placeholder="名称 / 编号 / 厂家"></div>
-  <button class="btn">筛选</button>
+  <div class="field"><label>分类</label><select id="w-cat"><option selected>全部</option><option>即将到期</option><option>在保</option><option>已过保</option><option>厂家处理中</option></select></div>
+  <div class="field grow"><label>搜索</label><input id="w-q" value="" placeholder="名称 / 编号 / 厂家"></div>
+  <button class="btn" type="button" id="w-filter">筛选</button>
 </div>
 <section class="panel">
-<table class="table">
+<table class="table" id="w-table">
 <thead><tr><th>器材</th><th>保修状态</th><th>截止日期</th><th>厂家 / 联系人</th><th>最近送修</th><th>操作</th></tr></thead>
 <tbody>
-<tr>
+<tr data-cat="即将到期" data-q="划船机 d1 海纳">
   <td><strong>划船机 D1</strong><br><span class="mono tiny">EQ-ROW-01</span></td>
   <td><span class="badge warn">即将到期</span></td>
   <td>2026-12-23<br><span class="tiny muted">剩余 12 天</span></td>
   <td>海纳健身设备<br><span class="tiny muted">王工 138****6621</span></td>
   <td class="muted">—</td>
-  <td><a class="text-link" href="admin-issue-warranty.html">登记送修</a></td>
+  <td><a class="text-link" href="admin-issue-d1.html">登记送修</a></td>
 </tr>
-<tr>
+<tr data-cat="已过保" data-q="跑步机 a2 力健">
   <td><strong>商用跑步机 A2</strong><br><span class="mono tiny">EQ-RUN-02</span></td>
   <td><span class="badge urgent">已过保</span></td>
   <td>2026-09-01<br><span class="tiny muted">已过 101 天</span></td>
   <td>力健中国<br><span class="tiny muted">过保后场馆自修</span></td>
   <td class="muted">—</td>
-  <td><a class="text-link" href="admin-health-detail.html">健康度</a></td>
+  <td><a class="text-link" href="admin-health-detail.html?eq=A2">健康度</a></td>
 </tr>
-<tr>
+<tr data-cat="厂家处理中" data-q="椭圆机 e2 力健">
   <td><strong>椭圆机 E2</strong><br><span class="mono tiny">EQ-ELL-02</span></td>
   <td><span class="badge info">厂家处理中</span></td>
   <td>2027-04-18<br><span class="tiny muted">仍在保</span></td>
   <td>力健中国<br><span class="tiny muted">客服 400-***</span></td>
   <td>2026-12-08 送修<br><span class="tiny">预计返修 12-15</span></td>
-  <td><a class="text-link" href="admin-issue-warranty.html">更新返修</a></td>
+  <td><a class="text-link" href="admin-issue-wx20.html">更新返修</a></td>
 </tr>
-<tr>
+<tr data-cat="在保" data-q="史密斯架 b1 铁人">
   <td><strong>史密斯架 B1</strong><br><span class="mono tiny">EQ-SMITH-01</span></td>
   <td><span class="badge ok">在保</span></td>
   <td>2027-08-30</td>
@@ -92,10 +93,41 @@
 </table>
 </section>
 <section class="panel" style="margin-top:18px">
-  <h3>送修记录示例（椭圆机 E2）</h3>
+  <h3>送修记录示例（椭圆机 E2 · WX20）</h3>
   <div class="task-row"><div><strong>WX20 · 显示屏闪烁</strong><small>2026-12-08 送修 · 快递单 SF123456 · 厂家受理号 HN-8891</small></div><span class="badge info">处理中</span></div>
-  <div class="task-row"><div><strong>返修结果（待填）</strong><small>返修日期、更换配件、是否收费、验收结论</small></div><button class="btn small">填写返修</button></div>
+  <div class="task-row"><div><strong>返修结果（待填）</strong><small>返修日期、更换配件、是否收费、验收结论</small></div><a class="btn small" href="admin-issue-wx20.html">填写返修</a></div>
 </section>
+<div id="tech-banner" class="notice" hidden>当前为维修人员只读查看：仅显示是否在保与送修进度，不提供「登记送修」；完整联系方式已脱敏。</div>
 <div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
 </main></div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2200);}
+
+document.getElementById('w-filter').addEventListener('click', function(){
+  var cat = document.getElementById('w-cat').value;
+  var q = (document.getElementById('w-q').value || '').trim().toLowerCase();
+  var n = 0;
+  document.querySelectorAll('#w-table tbody tr').forEach(function(tr){
+    var okCat = cat === '全部' || tr.getAttribute('data-cat') === cat;
+    var okQ = !q || (tr.getAttribute('data-q') || '').indexOf(q) >= 0 || tr.textContent.toLowerCase().indexOf(q) >= 0;
+    tr.hidden = !(okCat && okQ);
+    if (!tr.hidden) n++;
+  });
+  showToast('筛选结果：' + n + ' 条');
+});
+
+(function(){
+  if (new URLSearchParams(location.search).get('role') === 'tech') {
+    var ab=document.getElementById('actor-box');
+    if(ab) ab.innerHTML='<span class="avatar">维</span><div><strong>维修人员</strong><small>TECH · 3001 · 只读台账</small></div>';
+    var ban = document.getElementById('tech-banner');
+    if (ban) ban.hidden = false;
+    document.querySelectorAll('a[href="admin-issue-d1.html"]').forEach(function(a){ a.remove(); });
+    var introAdd = document.querySelector('.page-intro .actions a.btn');
+    if (introAdd) introAdd.remove();
+  }
+})();
+
+</script>
 </body></html>
