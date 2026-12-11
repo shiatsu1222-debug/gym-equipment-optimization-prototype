@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>会员资料与业务 · 功能优化原型</title>
+<title>会员资料与业务 · 健身房器械预约和保修智能管理</title>
 <link rel="stylesheet" href="assets/proto.css">
 </head>
 <body>
-<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<div class="demo-banner"><b>演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
 <aside class="sidebar">
   <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
   <div class="nav-label">场馆管理</div>
@@ -63,6 +63,11 @@
   <a class="task-row" href="admin-reservation-detail.html?id=42"><div><strong>R42 / 史密斯架 B1</strong><small>明天 10:00–10:30 · 待签到</small></div><span class="badge">已预约</span></a>
   <a class="task-row" href="admin-reservation-detail.html?id=41"><div><strong>R41 / 跑步机 A2</strong><small>今日 17:00–17:30 · 本人结束 · 28 分钟</small></div><span class="badge ok">已完成</span></a>
 </section>
+<section class="panel section-gap" style="margin-top:16px" id="member-noshow" hidden>
+  <h3>未到场与预约限制</h3>
+  <p class="small" style="margin-top:8px;line-height:1.8">近 30 天未到场记录：<b>1 次</b>（R38 · 跑步机 A1 · 今日 15:00–15:30 · 未签到超时）。</p>
+  <p class="small muted" style="margin-top:6px;line-height:1.8">规则：近 30 天未到场累计达 3 次将限制新建预约。当前记录为 1 次，未达 3 次，该会员未被限制预约。</p>
+</section>
 <section class="panel section-gap" style="margin-top:16px" id="member-issues">
   <h3>该会员的报修</h3>
   <a class="task-row" href="admin-issue-a2.html"><div><strong>WX18 / 跑步机 A2</strong><small>跑带异响（复发）</small></div><span class="badge warn">维修中</span></a>
@@ -110,6 +115,7 @@ function showToast(t){var el=document.getElementById('toast');el.textContent=t;e
       issues:'<p class="empty">暂无报修。</p>'
     }
   };
+  document.getElementById('member-noshow').hidden = (id !== '202509867');
   var rec=records[id];
   var rs=document.getElementById('member-reservations');
   var is=document.getElementById('member-issues');

@@ -381,7 +381,7 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <h2>7. 关键设计决定与假设</h2>
 <ol>
 <li><strong>智能不做大模型</strong>：健康度、推荐、动态保养均为可解释规则，避免与现有「规则助手」口径冲突。  </li>
-<li><strong>评分权重为建议值</strong>：表中数字用于方案与原型演示，实现时应做成可配置并在界面展示。  </li>
+<li><strong>评分权重为建议值</strong>：表中数字用于方案与界面演示，实现时应做成可配置并在界面展示。  </li>
 <li><strong>保修与维修分离</strong>：厂家送修是保修台账案件，可关联工单，但不取代验收状态机。  </li>
 <li><strong>巡检不替代维修</strong>：只负责发现与转单。  </li>
 <li><strong>使用次数口径</strong>：以预约使用登记为准，页面与论文均需声明非传感器磨损。  </li>
@@ -404,7 +404,7 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <tr><td>admin-overview-risk.html</td><td>优化 2</td></tr>
 <tr><td>admin-warranty.html</td><td>优化 1</td></tr>
 <tr><td>admin-health-detail.html</td><td>优化 2</td></tr>
-<tr><td>admin-care-dynamic.html</td><td>优化 3（含现系统账号派单示意）</td></tr>
+<tr><td>admin-care-dynamic.html</td><td>优化 3（含现系统账号派单）</td></tr>
 <tr><td>admin-issue-warranty.html</td><td>优化 1</td></tr>
 <tr><td>admin-inspection.html / admin-inspection-detail.html</td><td>优化 6</td></tr>
 <tr><td>admin-inspection-create.html</td><td>优化 6 · 创建巡检任务（仅管理员）</td></tr>
@@ -414,7 +414,7 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <tr><td>admin-member-feedback.html</td><td><strong>现系统已实现</strong> · 含历史原回复文案</td></tr>
 <tr><td>admin-reservation-detail.html</td><td><strong>现系统已实现</strong> · 使用详情对齐</td></tr>
 <tr><td>admin-reservations.html</td><td><strong>现系统已实现</strong> · 预约列表，叠加候补与未到场跟进</td></tr>
-<tr><td>admin-issue-wx16.html</td><td>现系统已完成工单示意（无接单/提交）</td></tr>
+<tr><td>admin-issue-wx16.html</td><td>现系统已完成工单页面（无接单/提交）</td></tr>
 <tr><td>admin-issues.html</td><td><strong>现系统已实现</strong> · 维修工单列表，按状态筛选</td></tr>
 <tr><td>admin-issue-a2.html</td><td>优化 1/2 · 工单详情 WX18（维修执行，关联原工单 WX16）</td></tr>
 <tr><td>admin-issue-b1.html</td><td>优化 6 · 工单详情 WX22（巡检转入，待处理）</td></tr>
@@ -433,6 +433,6 @@ CREATE TABLE IF NOT EXISTS inspection_task_item (
 <tr><td>plan.html</td><td>本方案网页版</td></tr>
 </table>
 <hr />
-<p><em>本文与静态原型仅供毕设功能规划与界面评审；演示数据均标注「原型演示数据」。</em></p>
+<p><em>本文与静态原型仅供毕设功能规划与界面评审；演示数据均标注「演示数据」。</em></p>
 </div>
 </body></html>
