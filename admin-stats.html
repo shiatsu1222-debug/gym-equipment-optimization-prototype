@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>数据统计</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>数据统计</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -38,22 +38,22 @@
 
 <a class="back" href="admin-overview-risk.html">← 返回场馆概览</a>
 
-<div class="page-intro"><div><div class="eyebrow">ANALYTICS</div><h2>把使用与故障，收成可行动的排行</h2><p>在场馆概览统计之上加强排行与导出，服务日常排班与采购判断。</p></div>
-<span class="intro-tag">原型演示数据</span></div>
-<form class="filter-bar" onsubmit="return false">
+<div class="page-intro" id="st-intro"><div><div class="eyebrow">ANALYTICS</div><h2>把使用与故障，收成可行动的排行</h2><p>在场馆概览统计之上加强排行与导出，服务日常排班与采购判断。</p></div>
+</div>
+<form class="filter-bar" id="st-filter" onsubmit="return false">
   <div class="field"><label>时间范围</label><select><option>近 7 天</option><option selected>近 30 天</option><option>近 90 天</option></select></div>
   <div class="field"><label>区域</label><select><option selected>全部</option><option>有氧区</option><option>力量区</option></select></div>
-  <button class="btn" type="button" onclick="showToast('统计条件已应用（演示）')">应用</button>
-  <button class="btn outline" type="button" onclick="showToast('CSV 导出已开始（演示）')">导出 CSV</button>
-  <button class="btn outline" type="button" onclick="showToast('本周报表导出已开始（演示）')">导出本周报表</button>
+  <button class="btn" type="button" onclick="showToast('统计条件已应用')">应用</button>
+  <button class="btn outline" type="button" onclick="showToast('CSV 导出已开始')">导出 CSV</button>
+  <button class="btn outline" type="button" onclick="showToast('本周报表导出已开始')">导出本周报表</button>
 </form>
-<div class="stats">
+<div class="stats" id="st-cards">
   <div class="stat-card featured"><div class="stat-label">预约完成率</div><b>91%</b><small>未到场率 5%</small></div>
   <div class="stat-card"><div class="stat-label">高峰时段</div><b>19:00</b><small>有氧区最忙</small></div>
   <div class="stat-card"><div class="stat-label">未结工单</div><b>6</b><small>含厂家处理 1</small></div>
   <div class="stat-card"><div class="stat-label">健康度&lt;60</div><b>2</b><small>A2 / B1</small></div>
 </div>
-<div class="two-col">
+<div class="two-col" id="st-rank">
   <section class="panel">
     <h3>使用次数排行（近 30 天）</h3>
     <table class="table" style="margin-top:10px">
@@ -75,7 +75,28 @@
     </table>
   </section>
 </div>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div id="st-tech" hidden>
+<div class="two-col">
+  <section class="panel">
+    <div class="section-row"><h3>本人维修工单</h3><a class="text-link" href="admin-issues.html">我的工单 →</a></div>
+    <table class="table" style="margin-top:10px">
+      <tr><th>工单</th><th>器材</th><th>状态</th><th>耗时记录</th></tr>
+      <tr><td><a class="text-link" href="admin-issue-a2.html">WX18</a></td><td>跑步机 A2</td><td><span class="badge">维修中</span></td><td class="muted">维修中，尚未提交结果</td></tr>
+      <tr><td><a class="text-link" href="admin-issue-accept.html">WX19</a></td><td>动感单车 C3</td><td><span class="badge info">待验收</span></td><td class="muted">第 2 轮结果已于 2026-12-11 16:20 提交</td></tr>
+      <tr><td><a class="text-link" href="admin-issue-wx16.html">WX16</a></td><td>跑步机 A2</td><td><span class="badge ok">已完成</span></td><td class="muted">第 1 轮退回后重新提交，验收通过</td></tr>
+    </table>
+  </section>
+  <section class="panel">
+    <div class="section-row"><h3>本人保养与巡检任务</h3><a class="text-link" href="admin-care-dynamic.html">保养任务 →</a></div>
+    <a class="task-row" href="admin-care-dynamic.html"><div><strong>动感单车 C3 清洁润滑</strong><small>使用触发 · 动态提前至 2026-12-12 · 负责人 3001</small></div><span class="badge warn">待执行</span></a>
+    <a class="task-row" href="admin-care-dynamic.html"><div><strong>跑步机 A2 深度保养</strong><small>风险触发 · 立即安排 · 负责人 3001</small></div><span class="badge urgent">待执行</span></a>
+    <a class="task-row" href="admin-care-dynamic.html"><div><strong>史密斯架 B1 螺栓检查</strong><small>周期计划 · 下次 2026-12-18 · 负责人 3001</small></div><span class="badge ok">未到执行窗口</span></a>
+    <a class="task-row" href="admin-inspection-detail.html"><div><strong>力量区晚班巡检 IP-231</strong><small>计划 2026-12-11 · 负责人 3001</small></div><span class="badge warn">待执行</span></a>
+  </section>
+</div>
+<p class="tiny muted" style="margin-top:12px">仅统计分配给本人（3001）的维修工单、保养与巡检任务。</p>
+</div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
