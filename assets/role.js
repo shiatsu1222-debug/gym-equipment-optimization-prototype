@@ -1,0 +1,184 @@
+/* 后台角色权限示意：按原系统 BackendAccess 默认权限显示侧栏与操作。
+   同一页面用 ?role=tech 表示维修人员视角，?role=ops 表示场馆管理员视角；不带参数时按页面默认角色。
+   超级管理员拥有全部权限，使用同一套后台页面，本原型不单独制作超级管理员页面。 */
+(function () {
+  var file = (location.pathname.split("/").pop() || "").toLowerCase();
+  var q = (new URLSearchParams(location.search).get("role") || "").toLowerCase();
+  var TECH_DEFAULT = { "admin-issue-a2.html": 1 };
+  var role = q === "tech" ? "tech" : q === "ops" ? "ops" : (TECH_DEFAULT[file] ? "tech" : "ops");
+  var tech = role === "tech";
+  document.documentElement.setAttribute("data-backend-role", role);
+
+  var ACTIVE = {
+    "admin-overview-risk.html": "overview",
+    "admin-equipment.html": "equipment",
+    "admin-health-detail.html": "equipment",
+    "admin-reservations.html": "reservations",
+    "admin-issues.html": "issues",
+    "admin-issue-a2.html": "issues",
+    "admin-issue-accept.html": "issues",
+    "admin-issue-b1.html": "issues",
+    "admin-issue-warranty.html": "issues",
+    "admin-issue-wx20.html": "issues",
+    "admin-care-dynamic.html": "care",
+    "admin-warranty.html": "care",
+    "admin-issue-d1.html": "care",
+    "admin-inspection.html": "inspection",
+    "admin-inspection-detail.html": "inspection",
+    "admin-inspection-aero.html": "inspection",
+    "admin-inspection-create.html": "inspection"
+  };
+  var active = ACTIVE[file] || "";
+
+  // roles: 该菜单对哪些角色开放；href 为空表示本原型未展开（灰色）
+  var MENU = [
+    { key: "overview", label: "场馆概览", sym: "▦", href: "admin-overview-risk.html", roles: "ot" },
+    { key: "equipment", label: "器材管理", sym: "◇", href: "admin-equipment.html", roles: "ot" },
+    { key: "reservations", label: "预约管理", sym: "▤", href: "admin-reservations.html", roles: "o" },
+    { key: "issues", label: "维修工单", sym: "⚒", href: "admin-issues.html", roles: "ot" },
+    { key: "care", label: "保养与保修", sym: "◷", href: "admin-care-dynamic.html", roles: "ot" },
+    { key: "inspection", label: "巡检任务", sym: "☑", href: "admin-inspection.html", roles: "ot" },
+    { key: "qr", label: "器材二维码", sym: "▦", roles: "o" },
+    { key: "messages", label: "站内消息", sym: "✉", roles: "ot" },
+    { key: "members", label: "会员管理", sym: "♙", roles: "o" },
+    { key: "audit", label: "操作记录", sym: "▥", roles: "ot" },
+    { key: "profile", label: "个人设置", sym: "◎", roles: "ot" },
+    { key: "feedback", label: "会员意见反馈", sym: "✉", roles: "o" }
+  ];
+
+  function withRole(href) {
+    if (!href) return href;
+    var m = href.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+    if (!m) return href;
+    var path = m[1], query = m[2] || "", hash = m[3] || "";
+    if (!/^admin-[^/]*\.html$/.test(path)) return href;
+    var p = new URLSearchParams(query.replace(/^\?/, ""));
+    if (tech) p.set("role", "tech");
+    else if (p.get("role") === "tech") p.delete("role");
+    var s = p.toString();
+    return path + (s ? "?" + s : "") + hash;
+  }
+
+  function buildNav() {
+    var nav = document.querySelector(".sidebar nav");
+    if (!nav) return;
+    var html = "";
+    MENU.forEach(function (it) {
+      if (it.roles.indexOf(tech ? "t" : "o") < 0) return;
+      var cls = "nav-link" + (it.key === active ? " active" : "");
+      if (it.href) html += '<a class="' + cls + '" href="' + withRole(it.href) + '"><span class="symbol">' + it.sym + "</span>" + it.label + "</a>\n";
+      else html += '<span class="' + cls + ' muted-nav" title="本原型未展开"><span class="symbol">' + it.sym + "</span>" + it.label + "</span>\n";
+    });
+    nav.innerHTML = html;
+  }
+
+  function setActor() {
+    var a = document.querySelector(".topbar .actor");
+    if (!a) return;
+    if (tech) {
+      var ro = file === "admin-warranty.html" ? " · 只读台账" : "";
+      a.innerHTML = '<span class="avatar">维</span><div><strong>维修人员</strong><small>TECH · 3001' + ro + "</small></div>";
+    } else {
+      a.innerHTML = '<span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div>';
+    }
+  }
+
+  function rewriteLinks() {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (a.closest(".sidebar")) return;
+      var h = a.getAttribute("href");
+      var n = withRole(h);
+      if (n !== h) a.setAttribute("href", n);
+    });
+  }
+
+  function removeAll(sel) { document.querySelectorAll(sel).forEach(function (e) { e.remove(); }); }
+  function buttonsByText(texts) {
+    return Array.prototype.filter.call(document.querySelectorAll("button, a.btn"), function (b) {
+      return texts.indexOf((b.textContent || "").trim()) >= 0;
+    });
+  }
+  function notice(text, before) {
+    var d = document.createElement("div");
+    d.className = "notice";
+    d.setAttribute("data-role-note", "1");
+    d.textContent = text;
+    if (before && before.parentNode) before.parentNode.insertBefore(d, before);
+    else { var main = document.querySelector("main.main"); if (main) main.insertBefore(d, main.firstChild); }
+    return d;
+  }
+  function readonlyFields(root) {
+    (root || document).querySelectorAll("main input, main textarea, main select").forEach(function (e) {
+      if (e.closest(".filter-bar") && file === "admin-warranty.html") return;
+      e.disabled = true;
+    });
+  }
+
+  function adjustTech() {
+    // 创建巡检：仅管理员
+    removeAll('a[href^="admin-inspection-create.html"]');
+    if (file === "admin-care-dynamic.html") {
+      var tab = document.querySelector('.category-row a.tab[href^="admin-warranty.html"]');
+      if (tab) tab.textContent = "保修台账（只读）";
+    }
+    if (file === "admin-warranty.html") {
+      var ban = document.getElementById("tech-banner");
+      if (ban) ban.hidden = false;
+      removeAll('a[href^="admin-issue-d1.html"]');
+      removeAll('a[href^="admin-issue-wx20.html"]');
+    }
+    if (file === "admin-inspection-create.html") {
+      // 直接输入地址进入创建页时，维修人员也不能创建
+      buttonsByText(["创建任务"]).forEach(function (b) { b.remove(); });
+      readonlyFields();
+      notice("维修人员视角：巡检任务由场馆管理员创建，维修人员负责执行。");
+    }
+    if (file === "admin-issues.html") {
+      var n = document.querySelector(".notice.green");
+      if (n) n.textContent = "维修人员视角：仅显示分配给本人（3001）的工单示意；打开「WX18」可接单并提交维修结果。受理派单与验收由管理员完成。";
+    }
+    // 受理派单 / 验收 / 登记送修 / 返修登记：维修人员默认无 ISSUE_PROCESS、ISSUE_REVIEW 权限，保持只读
+    var mgr = {
+      "admin-issue-b1.html": ["核实并派单"],
+      "admin-issue-warranty.html": ["受理并派单", "改为厂家送修"],
+      "admin-issue-accept.html": ["验收通过", "退回维修"],
+      "admin-issue-d1.html": ["确认登记送修"],
+      "admin-issue-wx20.html": ["保存返修结果"]
+    }[file];
+    if (mgr) {
+      var btns = buttonsByText(mgr);
+      var anchor = btns.length ? btns[0].closest(".actions") : null;
+      btns.forEach(function (b) { b.remove(); });
+      if (file === "admin-issue-d1.html") removeAll('a.btn[href^="admin-warranty.html"]');
+      readonlyFields();
+      notice("维修人员视角：本环节由场馆管理员处理（受理派单、验收、登记送修），此处仅可查看。", anchor);
+    }
+  }
+
+  function adjustOps() {
+    if (file === "admin-care-dynamic.html") {
+      var tab = document.querySelector('.category-row a.tab[href^="admin-warranty.html"]');
+      if (tab) tab.textContent = "保修台账";
+    }
+    if (file === "admin-issue-a2.html") {
+      // 接单与提交维修结果属于维修人员（ISSUE_EXECUTE）
+      var btns = buttonsByText(["确认接单", "提交结果待验收"]);
+      var anchor = btns.length ? btns[0].closest(".actions") : null;
+      btns.forEach(function (b) { b.remove(); });
+      readonlyFields(document.querySelectorAll("main .panel")[1]);
+      var h = document.querySelector("main h3 + p.small.muted");
+      if (h && /维修人员可操作项/.test(h.textContent)) h.textContent = "接单与提交维修结果由负责维修人员（3001）操作，管理员在此查看进度。";
+      var t = document.querySelector("main h3");
+      document.querySelectorAll("main h3").forEach(function (x) { if (/维修执行/.test(x.textContent)) x.textContent = "维修执行（进度查看）"; });
+      notice("场馆管理员视角：维修人员提交结果后，由管理员在待验收工单中验收。", anchor);
+    }
+  }
+
+  function run() {
+    buildNav();
+    setActor();
+    if (tech) adjustTech(); else adjustOps();
+    rewriteLinks();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
