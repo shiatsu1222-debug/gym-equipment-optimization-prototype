@@ -17,18 +17,18 @@
 <a class="nav-link" href="admin-issues.html"><span class="symbol">⚒</span>维修工单</a>
 <a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养与保修</a>
 <a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▦</span>器材二维码</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>站内消息</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">♙</span>会员管理</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">▥</span>操作记录</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">◎</span>个人设置</span>
-<span class="nav-link muted-nav" title="本原型未展开"><span class="symbol">✉</span>会员意见反馈</span>
+<span class="nav-link muted-nav"><span class="symbol">▦</span>器材二维码</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>站内消息</span>
+<span class="nav-link muted-nav"><span class="symbol">♙</span>会员管理</span>
+<span class="nav-link muted-nav"><span class="symbol">▥</span>操作记录</span>
+<span class="nav-link muted-nav"><span class="symbol">◎</span>个人设置</span>
+<span class="nav-link muted-nav"><span class="symbol">✉</span>会员意见反馈</span>
 </nav>
-  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+  <div class="sidebar-note"><strong>统一管理后台</strong><p>按当前账号的权限显示菜单。</p></div>
 </aside>
 <div class="workspace">
 <header class="topbar">
-  <div><h1>器材管理</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div><h1>器材管理</h1><div class="subtitle">统一管理后台</div></div>
   <div class="topbar-right">
     <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
     <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
@@ -37,7 +37,7 @@
 <main class="main">
 
 <div class="page-intro"><div><div class="eyebrow">EQUIPMENT / ARCHIVE</div><h2>每一台器材，都有自己的档案</h2><p>按训练类型查看器材；健康度从档案或概览风险进入。</p></div>
-<span class="intro-tag">原型演示数据</span></div>
+</div>
 <div class="category-row">
   <a class="tab active" href="admin-equipment.html">全部</a>
   <a class="tab" href="admin-equipment.html">有氧训练</a>
@@ -46,9 +46,9 @@
 <form class="filter-bar" onsubmit="return false">
   <div class="field grow"><label>搜索</label><input placeholder="名称、编号或位置"></div>
   <div class="field"><label>状态</label><select><option>全部状态</option><option>正常</option><option>维修中</option><option>停用</option></select></div>
-  <button class="btn" type="button" onclick="showToast('已按条件筛选（演示）')">筛选器材</button>
+  <button class="btn" type="button" onclick="showToast('已按条件筛选')">筛选器材</button>
 </form>
-<div class="section-row"><h3>场馆器材 <span class="count">7 台（演示）</span></h3><a class="text-link" href="admin-overview-risk.html">概览风险 →</a></div>
+<div class="section-row"><h3>场馆器材 <span class="count">7 台</span></h3><a class="text-link" href="admin-overview-risk.html">概览风险 →</a></div>
 <section class="panel">
   <a class="task-row" href="admin-health-detail.html?eq=A2"><div><strong>商用跑步机 A2</strong><small>EQ-RUN-02 · 有氧区 A02 · 健康度 18 · 维修中</small></div><div><span class="badge urgent">优先检查</span></div></a>
   <a class="task-row" href="admin-health-detail.html?eq=B1"><div><strong>史密斯架 B1</strong><small>EQ-SMITH-01 · 力量区 B01 · 健康度 52</small></div><div><span class="badge warn">高风险</span></div></a>
@@ -58,7 +58,7 @@
   <div class="task-row"><div><strong>椭圆机 E2</strong><small>EQ-ELL-02 · 有氧区 · 厂家处理中（WX20）</small></div><a class="text-link" href="admin-issue-wx20.html">送修记录</a></div>
   <div class="task-row"><div><strong>跑步机 A3</strong><small>EQ-RUN-03 · 有氧区 A03 · 健康度 91</small></div><span class="badge ok">正常</span></div>
 </section>
-<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+<div class="footer-nav"><a href="index.html">← 返回目录</a></div>
 </main></div>
 <div class="toast" id="toast"></div>
 <script>
