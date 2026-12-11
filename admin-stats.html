@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据统计 · 功能优化原型</title>
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="demo-banner"><b>原型演示数据</b> · 非真实业务系统 · 「健身房器械预约和保修智能管理」功能优化方案配套界面</div>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span><strong>健身器材预约</strong><small>FITNESS SPACE</small></span></a>
+  <div class="nav-label">场馆管理</div>
+  <nav><a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▦</span>场馆概览</a>
+<a class="nav-link" href="admin-health-detail.html"><span class="symbol">◇</span>器材管理</a>
+<a class="nav-link" href="admin-overview-risk.html"><span class="symbol">▤</span>预约管理</a>
+<a class="nav-link" href="admin-issue-warranty.html"><span class="symbol">⚒</span>维修工单</a>
+<a class="nav-link" href="admin-warranty.html"><span class="symbol">▣</span>保修台账</a>
+<a class="nav-link" href="admin-care-dynamic.html"><span class="symbol">◷</span>保养计划</a>
+<a class="nav-link" href="admin-inspection.html"><span class="symbol">☑</span>巡检任务</a>
+<a class="nav-link active" href="admin-stats.html"><span class="symbol">▥</span>数据统计</a></nav>
+  <div class="sidebar-note"><strong>优化原型</strong><p>风格对齐现有统一后台。数据均为演示。</p></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <div><h1>数据统计</h1><div class="subtitle">统一管理后台 · 功能优化原型</div></div>
+  <div class="topbar-right">
+    <span class="date-chip">2026-12-11 19:30 · 北京时间</span>
+    <div class="actor"><span class="avatar">管</span><div><strong>场馆管理员</strong><small>OPS · 2001</small></div></div>
+  </div>
+</header>
+<main class="main">
+<div class="page-intro"><div><div class="eyebrow">ANALYTICS EXPORT</div><h2>使用率、故障率、维修耗时与保修到期</h2><p>在原有近 7 天趋势之上加强排行与导出，服务论文「系统效果」分析。</p></div>
+<div class="actions"><button class="btn outline small">导出 CSV</button><button class="btn small">导出本周报表</button></div></div>
+<div class="filter-bar">
+  <div class="field"><label>日期范围</label><select><option selected>近 30 天</option><option>近 7 天</option><option>本学期</option></select></div>
+  <div class="field"><label>分类</label><select><option>全部器材</option><option>有氧</option><option>力量</option></select></div>
+  <button class="btn">应用</button>
+</div>
+<div class="stats">
+  <div class="stat-card featured"><div class="stat-label">预约完成率</div><b>86%</b><small>未到场 7% · 故障取消 4%</small></div>
+  <div class="stat-card"><div class="stat-label">平均维修耗时</div><b>1.8</b><small>天（受理→验收通过）</small></div>
+  <div class="stat-card"><div class="stat-label">保修到期（30天）</div><b>3</b><small>台 · 见保修台账</small></div>
+  <div class="stat-card"><div class="stat-label">巡检异常转单</div><b>2</b><small>本月</small></div>
+</div>
+<div class="two-col">
+  <section class="panel">
+    <div class="section-row"><h3>器材使用率排行</h3><span class="count">登记使用次数</span></div>
+    <div class="chart-bars">
+      <div class="bar" style="height:92%"><em>86</em><span>跑A2</span></div>
+      <div class="bar" style="height:78%"><em>72</em><span>单C3</span></div>
+      <div class="bar" style="height:65%"><em>60</em><span>史B1</span></div>
+      <div class="bar" style="height:50%"><em>46</em><span>划D1</span></div>
+      <div class="bar" style="height:38%"><em>35</em><span>椭E2</span></div>
+      <div class="bar" style="height:22%"><em>20</em><span>推F1</span></div>
+    </div>
+    <p class="tiny muted" style="margin-top:28px">使用次数来自签到/结束登记，不等于精确物理磨损。</p>
+  </section>
+  <section class="panel">
+    <div class="section-row"><h3>故障率排行</h3><span class="count">近 90 天工单 / 使用</span></div>
+    <table class="table">
+      <thead><tr><th>器材</th><th>工单</th><th>使用</th><th>故障率</th></tr></thead>
+      <tbody>
+        <tr><td>跑步机 A2</td><td>3</td><td>86</td><td><span class="badge urgent">3.5%</span></td></tr>
+        <tr><td>椭圆机 E2</td><td>1</td><td>35</td><td><span class="badge warn">2.9%</span></td></tr>
+        <tr><td>动感单车 C3</td><td>1</td><td>72</td><td><span class="badge">1.4%</span></td></tr>
+        <tr><td>史密斯架 B1</td><td>0</td><td>60</td><td><span class="badge ok">0%</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<section class="panel" style="margin-top:18px">
+  <div class="section-row"><h3>维修耗时分布（天）</h3><a class="text-link" href="admin-overview-risk.html">回工作台</a></div>
+  <table class="table">
+    <thead><tr><th>工单</th><th>器材</th><th>受理→接单</th><th>接单→提交</th><th>提交→验收</th><th>合计</th></tr></thead>
+    <tbody>
+      <tr><td>WX16</td><td>跑步机</td><td>0.2</td><td>1.1</td><td>0.5（含退回）</td><td>1.8</td></tr>
+      <tr><td>WX19</td><td>单车</td><td>0.1</td><td>0.8</td><td>0.3</td><td>1.2</td></tr>
+      <tr><td>WX20</td><td>椭圆机（厂家）</td><td>0.3</td><td>—</td><td>送修中</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section>
+<div class="footer-nav"><a href="index.html">← 返回原型目录</a></div>
+</main></div>
+</body></html>
